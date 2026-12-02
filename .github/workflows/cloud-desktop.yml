@@ -15,7 +15,7 @@ jobs:
       - name: Install desktop libraries
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev libgtk-3-dev librsvg2-dev libxdo-dev libpipewire-0.3-dev libclang-dev libgbm-dev libxcb-randr0-dev libxcb-shm0-dev xvfb
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev libgtk-3-dev librsvg2-dev python3-venv libxdo-dev libpipewire-0.3-dev libclang-dev libgbm-dev libxcb-randr0-dev libxcb-shm0-dev xvfb
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
@@ -32,3 +32,15 @@ jobs:
           xvfb-run -a bash cloud/memorybread.sh
           curl -fsS http://127.0.0.1:7070/health | jq -e '.status == "ok"'
           curl -fsS http://127.0.0.1:1420/ | grep -qi '<div id="root"'
+          curl -fsS http://127.0.0.1:7071/health -o /dev/null
+          curl -fsS http://127.0.0.1:8001/health -o /dev/null
+          google-chrome --headless --disable-gpu --no-first-run --disable-dev-shm-usage --virtual-time-budget=5000 --dump-dom http://127.0.0.1:1420/ > /tmp/memorybread.html
+          python3 -c 'from pathlib import Path;import re;s=Path("/tmp/memorybread.html").read_text();assert re.search(r"<div id="root">\s*<",s)'
+      - name: Diagnostic errors
+        if: failure()
+        run: |
+          for f in .local/cloud/memorybread*.log; do
+            test -f "$f" || continue
+            echo "$f"
+            grep -iE 'error|missing|failed|traceback' "$f" | tail -8 || true
+          done
