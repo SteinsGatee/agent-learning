@@ -6,7 +6,9 @@
 
 ## 在浏览器运行原版
 
-1. [创建或恢复这个仓库的 Codespace](https://codespaces.new/SteinsGatee/agent-learning?quickstart=1)。首次构建会安装 Linux 桌面、Chrome、Docker、Rust 和 Node。可在 [我的 Codespaces](https://github.com/codespaces) 中恢复已有工作区。
+仓库所有者可以直接[进入已部署的私有启动台](https://agent-learning-4j74gjxpgx5p37qvv-8310.app.github.dev/)，或[恢复同一台云电脑](https://agent-learning-4j74gjxpgx5p37qvv.github.dev/)。以下为其他账号创建自己的实例时的步骤。
+
+1. [创建这个仓库的 Codespace](https://codespaces.new/SteinsGatee/agent-learning?quickstart=1)。首次构建会安装 Linux 桌面、Chrome、Docker、Rust 和 Node。可在 [我的 Codespaces](https://github.com/codespaces) 中恢复已有工作区。
 2. 打开端口 **8310** 的「原版项目启动台」，选项目并点击「启动原版」。若没有自动打开，在网页版编辑器底部 **Ports / 端口** 页签中打开 8310。
 3. 就绪后点击「打开云桌面」进入私有端口 **6080**。浏览器中运行真实的原版窗口。刷新、关闭标签后可回到同一个工作区，工作区停止后需先恢复。
 4. 在公开首页任一「浏览器启动」入口保存你的 **8310** 转发地址，之后可直接跳到所选项目。停止学习时可在 GitHub 停止 Codespace，费用与配额由账号的 GitHub 计划决定。

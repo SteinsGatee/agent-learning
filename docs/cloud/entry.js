@@ -18,7 +18,7 @@
  const key='agent-learning.codespace.name',open=document.querySelector('#open-existing'),create=document.querySelector('#create'),forget=document.querySelector('#forget'),msg=document.querySelector('#message');
  let stored='';try{stored=localStorage.getItem(key)||'';}catch{}
  const valid=s=>/^[a-z0-9]+(?:-[a-z0-9]+)+$/.test(s)&&s.length<=63;
- function show(){const has=valid(stored);open.hidden=!has;forget.hidden=!has;create.classList.toggle('secondary',has);if(has)open.href='https://'+stored+'-8310.app.github.dev/'+(project?'#'+project[0]:'');}
+ function show(){const has=valid(stored);const name=has?stored:'agent-learning-4j74gjxpgx5p37qvv';open.hidden=false;open.textContent=has?'在我的工作区打开':'打开已部署的启动台';forget.hidden=!has;create.classList.add('secondary');open.href='https://'+name+'-8310.app.github.dev/'+(project?'#'+project[0]:'');}
  document.querySelector('#connect').onsubmit=e=>{e.preventDefault();try{const u=new URL(document.querySelector('#address').value.trim());if(u.protocol!=='https:'||u.username||u.password||u.port)throw Error();
  const m=/^([a-z0-9-]+)-8310\.app\.github\.dev$/.exec(u.hostname)||/^([a-z0-9-]+)\.github\.dev$/.exec(u.hostname);if(!m||!valid(m[1]))throw Error();stored=m[1];try{localStorage.setItem(key,stored);}catch{}show();msg.textContent='已连接。点击上方「在我的工作区打开」。';}catch{msg.textContent='请输入这个仓库的 Codespace 编辑器地址，或私有 8310 端口的完整 HTTPS 地址。';}};
  forget.onclick=()=>{stored='';try{localStorage.removeItem(key);}catch{}show();msg.textContent='已移除工作区地址。';};show();
