@@ -1,0 +1,58 @@
+"""Build the static study guide. No dependencies outside Python."""
+from html import escape
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+DOCS = ROOT / "docs"
+REPO = "https://github.com/SteinsGatee/agent-learning"
+projects = [
+    ("memorybread","MemoryBread","记忆与检索","桌面应用","把每天看过、写过的内容整理成可以回查的工作记忆。","例如写周报时，可以从本机时间线找回当天处理的资料。首次使用时由你选择采集范围。","桌面已启动","在 Apple 芯片 Mac 上打开了 0.4.4 客户端，本地核心服务的健康检查返回 ok。","xiaoyao5137/memorybread"),
+    ("claude-mem","Claude-Mem","记忆与检索","记忆服务","让编程助手下次开工时找回上次做过的事。","它可以把编程会话里的观察存进本地数据库。先看空白查看器，再决定要接入哪个编辑器。","查看器已启动","17.2.0 的 Worker 已建立独立 SQLite 数据库。健康接口和查看器首页均返回 HTTP 200。此次使用独立数据目录，未接入个人会话。","thedotmack/claude-mem"),
+    ("deepseek-harness","DeepSeek Harness","宿主与插件","插件宿主","给模型、工具和会话提供同一个可以扩展的工作台。","先打开一个新会话，看看模型选择器和右侧面板。下方的 World 和 Workflow Canvas 都安装在这个工作台里。","工作台已启动","浏览器打开了 0.2.2-rc.5 的新会话页面。模型选择和插件入口均已加载，真实模型对话还需要配置供应商。","deepseek-ai/deepseek-harness"),
+    ("dsh-world","DSH World","宿主与插件","Harness 插件","给陪伴角色一个能保留记忆、日记和房间的世界。","在世界控制台里看角色所处的房间和记忆。跨渠道聊天、电脑操作和模型驱动的生活需单独配置。","默认世界已验证","0.8.7 已装入 Harness，世界列表接口返回 default。Mac 上的上游测试有 960 项通过、15 项跳过，3 项与 SnowLuma 进程检测相关的测试失败。","chenkezhen480/dsh-world"),
+    ("dsh-workflow-canvas","DSH Workflow Canvas","宿主与插件","Harness 插件","用节点和连线画出多个助手之间的分工。","一个节点写初稿，另一个节点审稿。你可以指定先后顺序，也可以设置在关键步骤停下来等人确认。","画布插件已安装","1.7.4 已装入 Harness，124 项上游测试通过。可在新会话的右侧面板添加 Workflow。模型驱动的整条工作流尚未执行。","Wasabi2575/dsh-workflow-canvas"),
+    ("dsh-superagent-prototype","DSH Superagent Prototype","宿主与插件","仓库助手原型","把一个 GitHub 仓库里收到的请求变成待办事项。","它可以为每个请求开独立会话，完成后回到原讨论交付结果。研究原型使用专门的机器人账号。","面板已启动","独立 Harness 配置在 3082 端口启动。状态接口返回队列为空，并提示配置 GitHub 仓库。1,197 项上游测试通过。本次没有连接机器人账号或发起 PR。","deepseek-ai/dsh-superagent-prototype"),
+    ("multica","Multica","协作与交付","团队看板","像给同事分派任务一样，把一张工单交给 AI 助手。","工作台把负责人、进度、讨论与交付结果放在同一张卡上。下面是你提供的官方概览图。","容器部署已验证","GitHub Linux 运行器已启动 v0.13.0 的 PostgreSQL、后端和 Web 界面。首页与后端健康检查均成功。","multica-ai/multica"),
+    ("loopforge","Tencent LoopForge","协作与交付","交付工作流","把开发、脚本检查和人工审批串成可重复的流程。","上游自带一个不用模型密钥的例子。脚本生成报告，人确认以后流程继续。","服务已试跑","GitHub Linux 运行器成功启动 MySQL 与平台，并取得网页。完整的模型任务和人工审批尚未执行。","Tencent/LoopForge"),
+    ("planweave","PlanWeave","协作与交付","任务图与 CLI","把大计划拆成彼此依赖、可以逐项领取的小任务。","从一个简单改动开始，两项工作并行，之后再合并成原型。页首的任务图来自这次真实导入的示例。","示例已运行","CLI 0.5.0 导入官方示例，读出 6 个任务、7 个工作块、1 个评审块和 0 个诊断问题。","GaosCode/PlanWeave"),
+    ("html-workbench","HTML Workbench","编辑工具","本地可视化编辑器","直接在浏览器里改 HTML 页面，再把修改存回文件。","打开示例学习卡，选中文字修改，再切到预览检查。编辑服务只指向本次示例目录。","编辑器已启动","示例文件通过自包含校验，0 个错误、0 个警告。本机编辑器打开了示例副本。","alienzhou/html-workbench"),
+]
+graph = json.loads((DOCS / "data/planweave.json").read_text())
+titles = ["实现示例改动","梳理用户流程","确定视觉方向","组装原型","检查易用性","准备演示摘要"]
+positions = [(54,102),(172,55),(172,150),(290,102),(408,55),(408,150)]
+nodes = []
+edges = []
+for i, task in enumerate(graph["tasksPreview"]):
+    x,y = positions[i]
+    prereqs = task["dependsOn"]
+    text = titles[i] + (" · 等待 " + "、".join(prereqs) if prereqs else " · 可领取")
+    nodes.append(f'<g role="button" tabindex="0" aria-label="{task["taskId"]} {text}" aria-pressed="{str(i==0).lower()}" data-detail="{text}"><rect x="{x-40}" y="{y-18}" width="80" height="36" rx="7"/><text x="{x}" y="{y+5}" text-anchor="middle">{task["taskId"]}</text></g>')
+    for dep in prereqs:
+        px,py = positions[int(dep[-3:])-1]
+        mid = (px+x)/2
+        edges.append(f'<path d="M{px+40},{py} C{mid},{py} {mid},{y} {x-40},{y}"/>')
+filters = ["全部", "记忆与检索", "宿主与插件", "协作与交付", "编辑工具"]
+rows = []
+for key,name,cat,kind,desc,usage,state,result,source in projects:
+    links = [("运行入口与步骤",f"{REPO}#run-{key}"),("上游项目","https://github.com/"+source)]
+    media = ""
+    if key == "multica":
+        media = '<a href="assets/multica-workspace.webp"><img loading="lazy" src="assets/multica-workspace.webp" alt="Multica 官方工作台概览，工单按处理阶段分栏。"></a>'
+        links.append(("概览图原始出处","https://github.com/multica-ai/multica/blob/main/apps/docs/public/images/docs/workspace-overview.webp"))
+    if key == "planweave":
+        links.append(("查看 CLI 原始结果","data/planweave.json"))
+    if key == "html-workbench":
+        links.append(("在线体验示例页面","examples/notebook.html"))
+    if key in {"loopforge","multica"}:
+        links.append(("查看部署检查","https://github.com/SteinsGatee/agent-learning/actions/workflows/services.yml"))
+    actions = " ".join(f'<a href="{escape(url)}">{title}</a>' for title,url in links)
+    rows.append(f'<details class="item" id="{key}" data-category="{cat}"><summary><div><span class="type">{cat} / {kind}</span><h3>{escape(name)}</h3></div><span class="desc">{desc}</span><span class="state">{state}</span><span class="toggle" aria-hidden="true">+</span></summary><div class="inner"><h4>可以怎么用</h4><p>{usage}</p><h4>这次跑到了哪里</h4><p>{result}</p>{media}<div>{actions}</div></div></details>')
+buttons = ''.join(f'<button type="button" data-category="{f}" aria-pressed="{str(i==0).lower()}">{f}</button>' for i,f in enumerate(filters))
+(DOCS / "index.html").write_text(f'''<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="十个 Agent 项目的中文学习手册，收录用途、运行入口和实测结果。"><title>Agent 学习手册 · Agent Learning</title><link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
+<body><a class="skip" href="#catalog">跳到项目目录</a><header><div class="wrap"><a class="brand" href="./"><span class="mark" aria-hidden="true"></span>Agent Learning</a><nav aria-label="主导航"><a href="#catalog">项目目录</a><a href="{REPO}">GitHub</a></nav></div></header>
+<main class="wrap"><section class="hero" aria-labelledby="title"><div><h1 id="title"><em>Agent</em> 学习手册</h1><p>从记住一次对话，到把任务交给一组助手。打开一个项目，看看它能做什么、怎么启动，以及这次实际跑到了哪一步。</p><a class="button" href="#catalog">浏览 10 个项目</a></div>
+<figure class="graph"><figcaption><span class="graph-title">PlanWeave</span><span class="graph-meta">示例任务图 · 点选节点</span></figcaption><svg viewBox="0 0 462 205" aria-label="六个任务的依赖图">{''.join(edges + nodes)}</svg><div class="graph-foot"><span id="task-info" aria-live="polite">实现示例改动 · 可领取</span><a href="#planweave">查看项目</a></div></figure></section>
+<section id="catalog"><div class="heading"><h2>项目目录</h2><span class="counter" aria-live="polite">10</span></div><div class="tools" aria-label="按用途筛选">{buttons}</div>{''.join(rows)}</section></main><footer><div class="wrap"><span>Agent Learning · 个人学习手册</span><span>实测于 2026 年 12 月 2 日</span></div></footer></body></html>
+''')

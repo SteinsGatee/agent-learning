@@ -1,0 +1,116 @@
+{
+  "view": "summary",
+  "project": {
+    "id": "example-7dc8c008",
+    "title": "Basic PlanWeave Example",
+    "description": "A six-task example with parallel branches and review."
+  },
+  "canvas": {
+    "id": "default",
+    "title": "Basic PlanWeave Example"
+  },
+  "counts": {
+    "taskCount": 6,
+    "blockCount": 7,
+    "taskDependencyCount": 6,
+    "reviewBlockCount": 1,
+    "readyBlockCount": 1,
+    "diagnosticCount": 0
+  },
+  "tasksPreview": [
+    {
+      "taskId": "T-001",
+      "title": "Implement a tiny example change",
+      "status": "ready",
+      "acceptanceCount": 2,
+      "blockCount": 2,
+      "reviewBlockCount": 1,
+      "dependsOn": [],
+      "dependents": [
+        "T-002",
+        "T-003"
+      ],
+      "promptMissing": false
+    },
+    {
+      "taskId": "T-002",
+      "title": "Outline the user journey",
+      "status": "planned",
+      "acceptanceCount": 1,
+      "blockCount": 1,
+      "reviewBlockCount": 0,
+      "dependsOn": [
+        "T-001"
+      ],
+      "dependents": [
+        "T-004"
+      ],
+      "promptMissing": false
+    },
+    {
+      "taskId": "T-003",
+      "title": "Define the visual direction",
+      "status": "planned",
+      "acceptanceCount": 1,
+      "blockCount": 1,
+      "reviewBlockCount": 0,
+      "dependsOn": [
+        "T-001"
+      ],
+      "dependents": [
+        "T-004"
+      ],
+      "promptMissing": false
+    },
+    {
+      "taskId": "T-004",
+      "title": "Assemble the prototype",
+      "status": "planned",
+      "acceptanceCount": 1,
+      "blockCount": 1,
+      "reviewBlockCount": 0,
+      "dependsOn": [
+        "T-002",
+        "T-003"
+      ],
+      "dependents": [
+        "T-005",
+        "T-006"
+      ],
+      "promptMissing": false
+    },
+    {
+      "taskId": "T-005",
+      "title": "Check usability",
+      "status": "planned",
+      "acceptanceCount": 1,
+      "blockCount": 1,
+      "reviewBlockCount": 0,
+      "dependsOn": [
+        "T-004"
+      ],
+      "dependents": [],
+      "promptMissing": false
+    },
+    {
+      "taskId": "T-006",
+      "title": "Prepare the demo summary",
+      "status": "planned",
+      "acceptanceCount": 1,
+      "blockCount": 1,
+      "reviewBlockCount": 0,
+      "dependsOn": [
+        "T-004"
+      ],
+      "dependents": [],
+      "promptMissing": false
+    }
+  ],
+  "page": {
+    "limit": 50,
+    "cursor": null,
+    "nextCursor": null,
+    "total": 6,
+    "truncated": false
+  }
+}
