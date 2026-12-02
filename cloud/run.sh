@@ -111,8 +111,20 @@ case "$slug" in
     fi
     bin="$(cat "$state/planweave.exec")"
     bg planweave "$bin" --disable-dev-shm-usage
-    sleep 3
-    if ! xwininfo -root -tree | grep -qi PlanWeave; then wait_http_window=0; for i in {1..12}; do sleep 1; if xwininfo -root -tree | grep -qi PlanWeave; then wait_http_window=1; break; fi; done; [[ $wait_http_window == 1 ]] || { echo '未看到 PlanWeave 窗口，详见 planweave.log'; exit 1; }; fi
+    window_ready=false
+    for attempt in {1..90}; do
+      # Read the whole X11 window tree. Early grep exit can give xwininfo a
+      # SIGPIPE and report a false failure on a busy shared desktop.
+      if xwininfo -root -tree | grep -Ei 'PlanWeave Desktop|planweave-ai-desktop' >/dev/null; then
+        window_ready=true
+        break
+      fi
+      sleep 1
+    done
+    if [[ "$window_ready" != true ]]; then
+      echo '尚未看到 PlanWeave 主窗口，详见 .local/cloud/planweave.log。' >&2
+      exit 1
+    fi
     ;;
  memorybread)
     bash cloud/memorybread.sh
