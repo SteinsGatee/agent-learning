@@ -1,6 +1,6 @@
 # Agent 学习手册
 
-[打开学习首页](https://steinsgatee.github.io/agent-learning/) · [查看服务部署检查](https://github.com/SteinsGatee/agent-learning/actions/runs/46833945894)
+[打开学习首页](https://steinsgatee.github.io/agent-learning/) · [十个项目的云端启动记录](https://steinsgatee.github.io/agent-learning/data/cloud-check.json) · [查看服务部署检查](https://github.com/SteinsGatee/agent-learning/actions/runs/46833945894)
 
 按用途浏览十个项目，展开名称就能看到一个使用场景和实测结果。页首的 PlanWeave 任务图可以点选，各节点及依赖来自 CLI 的真实输出。GitHub Pages 提供公开目录，GitHub Codespaces 提供登录后的 Linux 云电脑。点击项目旁的「浏览器启动」，十个项目可共用一个云工作区。
 

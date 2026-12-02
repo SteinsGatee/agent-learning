@@ -1,0 +1,17 @@
+{
+  "checked_at": "2026-12-02T08:32:17+00:00",
+  "environment": "GitHub Codespaces · Linux · 私有启动台和云桌面",
+  "scope": "逐项从启动台启动并检查原版服务或桌面窗口。此记录仅表示当次启动结果，模型推理需要另外配置。",
+  "projects": {
+    "memorybread": "ready",
+    "claude-mem": "ready",
+    "deepseek-harness": "ready",
+    "dsh-world": "ready",
+    "dsh-workflow-canvas": "ready",
+    "dsh-superagent-prototype": "ready",
+    "multica": "ready",
+    "loopforge": "ready",
+    "planweave": "ready",
+    "html-workbench": "ready"
+  }
+}
