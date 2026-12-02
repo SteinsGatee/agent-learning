@@ -1,0 +1,66 @@
+name: Verify cloud launchers
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  original:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        project: [deepseek-harness, dsh-superagent-prototype, claude-mem, html-workbench, planweave]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Start the original app in a Linux browser desktop
+        env:
+          APP: ${{ matrix.project }}
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends xvfb x11-utils xauth
+          export DISPLAY=:91
+          Xvfb :91 -screen 0 1440x900x24 > /tmp/xvfb.log 2>&1 &
+          sleep 1
+          bash cloud/run.sh "$APP"
+          if [ "$APP" = deepseek-harness ]; then
+            curl -fsS http://127.0.0.1:3080/dsh-world/worlds | jq -e '.worldIds|length>0'
+            grep -q dsh-workflow-canvas .local/dsh-current/profiles/web/package.json
+          fi
+          if [ "$APP" = dsh-superagent-prototype ]; then
+            curl -fsS -H 'x-orchestrator-request: 1' http://127.0.0.1:3082/orchestrator/api/state | jq -e '.load.maxWorkers>0'
+          fi
+          if [ "$APP" = claude-mem ]; then curl -fsS http://127.0.0.1:37779/api/health; fi
+          if [ "$APP" = html-workbench ]; then test -s .local/workbench/notebook.html; fi
+          for i in {1..25}; do
+            if xwininfo -root -tree | grep -Ei 'PlanWeave|Google Chrome|Chromium' > /dev/null; then exit 0; fi
+            sleep 1
+          done
+          exit 1
+      - name: Diagnostic errors
+        if: failure()
+        run: |
+          for f in .local/cloud/*.log; do
+            test -f "$f" || continue
+            echo "--- $f"
+            grep -iE 'error|fatal|missing|cannot|failed|sandbox' "$f" | tail -8 | sed -E 's/token=[^ ]+/[redacted]/g' || true
+          done
+  container:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: devcontainers/ci@v0.3
+        with:
+          push: never
+          runCmd: |
+            set -eu
+            bash cloud/start-hub.sh
+            curl -fsS http://127.0.0.1:8310/health
+            curl -fsS --retry 15 --retry-delay 2 --retry-all-errors http://localhost:6080/vnc.html -o /dev/null
+            docker info --format '{{.ServerVersion}}'
+            google-chrome-stable --version
+            rustc --version
+            node --version
