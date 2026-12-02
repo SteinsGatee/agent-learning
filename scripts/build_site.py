@@ -36,9 +36,7 @@ filters = ["全部", "记忆与检索", "宿主与插件", "协作与交付", "�
 rows = []
 for key,name,cat,kind,desc,usage,state,result,source in projects:
     links = [("运行入口与步骤",f"{REPO}#run-{key}"),("上游项目","https://github.com/"+source)]
-    local_urls = {"multica":"http://localhost:3000/login","loopforge":"http://127.0.0.1:8090/","claude-mem":"http://127.0.0.1:37779/"}
-    if key in local_urls:
-        links.insert(0, ("在部署电脑上打开", local_urls[key]))
+    links.insert(0, ("在浏览器运行原版", "cloud/?project="+key))
     media = ""
     if key == "multica":
         media = '<a href="assets/multica-workspace.webp"><img loading="lazy" src="assets/multica-workspace.webp" alt="Multica 官方工作台概览，工单按处理阶段分栏。"></a>'
@@ -50,12 +48,12 @@ for key,name,cat,kind,desc,usage,state,result,source in projects:
     if key in {"loopforge","multica"}:
         links.append(("查看部署检查","https://github.com/SteinsGatee/agent-learning/actions/workflows/services.yml"))
     actions = " ".join(f'<a href="{escape(url)}">{title}</a>' for title,url in links)
-    rows.append(f'<details class="item" id="{key}" data-category="{cat}"><summary><div><span class="type">{cat} / {kind}</span><h3>{escape(name)}</h3></div><span class="desc">{desc}</span><span class="state">{state}</span><span class="toggle" aria-hidden="true">+</span></summary><div class="inner"><h4>可以怎么用</h4><p>{usage}</p><h4>这次跑到了哪里</h4><p>{result}</p>{media}<div>{actions}</div></div></details>')
+    rows.append(f'<div class="project-row"><details class="item" id="{key}" data-category="{cat}"><summary><div><span class="type">{cat} / {kind}</span><h3>{escape(name)}</h3></div><span class="desc">{desc}</span><span class="state">{state}</span><span class="toggle" aria-hidden="true">+</span></summary><div class="inner"><h4>可以怎么用</h4><p>{usage}</p><h4>这次跑到了哪里</h4><p>{result}</p>{media}<div>{actions}</div></div></details><a class="cloud-run" href="cloud/?project={key}" aria-label="在浏览器运行 {name}">浏览器启动</a></div>')
 buttons = ''.join(f'<button type="button" data-category="{f}" aria-pressed="{str(i==0).lower()}">{f}</button>' for i,f in enumerate(filters))
 (DOCS / "index.html").write_text(f'''<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="十个 Agent 项目的中文学习手册，收录用途、运行入口和实测结果。"><title>Agent 学习手册 · Agent Learning</title><link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
-<body><a class="skip" href="#catalog">跳到项目目录</a><header><div class="wrap"><a class="brand" href="./"><span class="mark" aria-hidden="true"></span>Agent Learning</a><nav aria-label="主导航"><a href="#catalog">项目目录</a><a href="{REPO}">GitHub</a></nav></div></header>
-<main class="wrap"><section class="hero" aria-labelledby="title"><div><h1 id="title"><em>Agent</em> 学习手册</h1><p>从记住一次对话，到把任务交给一组助手。打开一个项目，看看它能做什么、怎么启动，以及这次实际跑到了哪一步。</p><a class="button" href="#catalog">浏览 10 个项目</a></div>
+<body><a class="skip" href="#catalog">跳到项目目录</a><header><div class="wrap"><a class="brand" href="./"><span class="mark" aria-hidden="true"></span>Agent Learning</a><nav aria-label="主导航"><a href="cloud/">云工作区</a><a href="{REPO}">GitHub</a></nav></div></header>
+<main class="wrap"><section class="hero" aria-labelledby="title"><div><h1 id="title"><em>Agent</em> 学习手册</h1><p>从记住一次对话，到把任务交给一组助手。选一个项目，在 GitHub 云工作区打开它的原版界面，也能查看用途和实测记录。</p><a class="button" href="#catalog">浏览 10 个项目</a></div>
 <figure class="graph"><figcaption><span class="graph-title">PlanWeave</span><span class="graph-meta">示例任务图 · 点选节点</span></figcaption><svg viewBox="0 0 462 205" aria-label="六个任务的依赖图">{''.join(edges + nodes)}</svg><div class="graph-foot"><span id="task-info" aria-live="polite">实现示例改动 · 可领取</span><a href="#planweave">查看项目</a></div></figure></section>
 <section id="catalog"><div class="heading"><h2>项目目录</h2><span class="counter" aria-live="polite">10</span></div><div class="tools" aria-label="按用途筛选">{buttons}</div>{''.join(rows)}</section></main><footer><div class="wrap"><span>Agent Learning · 个人学习手册</span><span>实测于 2026 年 12 月 2 日</span></div></footer></body></html>
 ''')

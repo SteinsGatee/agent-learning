@@ -2,9 +2,35 @@
 
 [打开学习首页](https://steinsgatee.github.io/agent-learning/) · [查看服务部署检查](https://github.com/SteinsGatee/agent-learning/actions/runs/46833945894)
 
-按用途浏览十个项目，展开名称就能看到一个使用场景和实测结果。页首的 PlanWeave 任务图可以点选，各节点及依赖来自 CLI 的真实输出。GitHub Pages 托管学习资料和交互示例。桌面应用在 Mac 上打开，带数据库的应用和 Harness 工作台在本机或你自己的服务器上运行。
+按用途浏览十个项目，展开名称就能看到一个使用场景和实测结果。页首的 PlanWeave 任务图可以点选，各节点及依赖来自 CLI 的真实输出。GitHub Pages 提供公开目录，GitHub Codespaces 提供登录后的 Linux 云电脑。点击项目旁的「浏览器启动」，十个项目可共用一个云工作区。
 
-## 在另一台机器重跑
+## 在浏览器运行原版
+
+1. [创建或恢复这个仓库的 Codespace](https://codespaces.new/SteinsGatee/agent-learning?quickstart=1)。首次构建会安装 Linux 桌面、Chrome、Docker、Rust 和 Node。可在 [我的 Codespaces](https://github.com/codespaces) 中恢复已有工作区。
+2. 打开端口 **8310** 的「原版项目启动台」，选项目并点击「启动原版」。若没有自动打开，在网页版编辑器底部 **Ports / 端口** 页签中打开 8310。
+3. 就绪后点击「打开云桌面」进入私有端口 **6080**。浏览器中运行真实的原版窗口。刷新、关闭标签后可回到同一个工作区，工作区停止后需先恢复。
+4. 在公开首页任一「浏览器启动」入口保存你的 **8310** 转发地址，之后可直接跳到所选项目。停止学习时可在 GitHub 停止 Codespace，费用与配额由账号的 GitHub 计划决定。
+
+| 项目 | 云电脑上运行的内容 |
+| --- | --- |
+| MemoryBread | 上游 React 界面和 Rust 核心。macOS 屏幕权限、Apple Vision OCR 和本地模型边车不在 Linux 云版本中。 |
+| Claude-Mem | 上游 Worker、SQLite 和可查询的记忆查看器。与 Claude Code 等客户端的集成按需设置。 |
+| DeepSeek Harness | 官方 Web 工作台。对话需在自己的工作区登录或提供模型配置。 |
+| DSH World、DSH Workflow Canvas | 同一官方 Harness 中的两个原版插件，分别从设置和会话右侧面板使用。 |
+| DSH Superagent Prototype | 独立 Harness 和 Superagent 面板。处理真实工单前需单独配置机器人账号、仓库和模型。 |
+| Multica | 官方容器中的 Web、API 与 PostgreSQL。未设置邮件时，可运行下方日志命令查看自己刚申请的验证码。 |
+| Tencent LoopForge | 官方容器、MySQL 和工作流平台。支持 Docker 任务沙箱。 |
+| PlanWeave | 官方 Linux 桌面安装包，在云桌面中显示完整 Electron 窗口。 |
+| HTML Workbench | 上游 Python 编辑服务和真实 HTML 文件，可编辑、预览、保存。 |
+
+Multica 在云工作区终端查看最近的登录日志：
+
+```sh
+cd projects/multica
+docker compose -p agent-learning-multica -f docker-compose.selfhost.yml logs --tail 50 backend
+```
+
+## 在本机独立重跑
 
 ```sh
 git clone --recurse-submodules --shallow-submodules https://github.com/SteinsGatee/agent-learning.git
