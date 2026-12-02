@@ -1,0 +1,40 @@
+[submodule "memorybread"]
+	path = projects/memorybread
+	url = https://github.com/xiaoyao5137/memorybread.git
+	shallow = true
+[submodule "multica"]
+	path = projects/multica
+	url = https://github.com/multica-ai/multica.git
+	shallow = true
+[submodule "deepseek-harness"]
+	path = projects/deepseek-harness
+	url = https://github.com/deepseek-ai/deepseek-harness.git
+	shallow = true
+[submodule "dsh-superagent-prototype"]
+	path = projects/dsh-superagent-prototype
+	url = https://github.com/deepseek-ai/dsh-superagent-prototype.git
+	shallow = true
+[submodule "LoopForge"]
+	path = projects/LoopForge
+	url = https://github.com/Tencent/LoopForge.git
+	shallow = true
+[submodule "PlanWeave"]
+	path = projects/PlanWeave
+	url = https://github.com/GaosCode/PlanWeave.git
+	shallow = true
+[submodule "dsh-world"]
+	path = projects/dsh-world
+	url = https://github.com/chenkezhen480/dsh-world.git
+	shallow = true
+[submodule "claude-mem"]
+	path = projects/claude-mem
+	url = https://github.com/thedotmack/claude-mem.git
+	shallow = true
+[submodule "dsh-workflow-canvas"]
+	path = projects/dsh-workflow-canvas
+	url = https://github.com/Wasabi2575/dsh-workflow-canvas.git
+	shallow = true
+[submodule "html-workbench"]
+	path = projects/html-workbench
+	url = https://github.com/alienzhou/html-workbench.git
+	shallow = true

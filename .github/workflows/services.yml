@@ -1,0 +1,27 @@
+name: Verify self-hosted services
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  smoke:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { service: multica, path: projects/multica, port: 3000 }
+          - { service: loopforge, path: projects/LoopForge, port: 8090 }
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch pinned source
+        run: git submodule update --init --depth 1 "${{ matrix.path }}"
+      - run: bash scripts/stack.sh "${{ matrix.service }}"
+      - name: Check web and backend
+        run: |
+          curl -fsSL --retry 60 --retry-delay 3 --retry-all-errors --max-time 10 "http://127.0.0.1:${{ matrix.port }}/" -o /tmp/app.html
+          test -s /tmp/app.html
+          if [ "${{ matrix.service }}" = multica ]; then
+            curl -fsS --retry 12 --retry-all-errors http://127.0.0.1:8080/health
+          fi
+          docker ps --format '{{.Names}} {{.Status}}'
