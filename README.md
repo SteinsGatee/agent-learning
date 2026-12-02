@@ -96,3 +96,5 @@ cd agent-learning
 ## 更新学习首页
 
 `scripts/build_site.py` 保存项目介绍，`docs/data/planweave.json` 提供图中的依赖。修改后执行 `python3 scripts/build_site.py` 并提交 `docs/`。GitHub Pages 从 main 分支的 docs 目录发布。
+
+首页动效由 GSAP 编排，Lenis 处理滚轮滚动，主按钮使用 React Bits 的 [Magnet 组件](https://github.com/DavidHDev/react-bits/blob/249231e58bac4a16e209634509ace340beab6e6e/src/content/Animations/Magnet/Magnet.jsx)。修改 `ui/motion.jsx` 后，在 `ui/` 运行 `npm ci && npm run build`。将生成的 `docs/assets/motion/` 一起提交即可发布。开启系统的「减少动态效果」会保留原生滚动与静态任务图。

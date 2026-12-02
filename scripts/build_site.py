@@ -1,6 +1,7 @@
 """Build the static study guide. No dependencies outside Python."""
 from html import escape
 import json
+import math
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -20,19 +21,49 @@ projects = [
 ]
 graph = json.loads((DOCS / "data/planweave.json").read_text())
 titles = ["实现示例改动","梳理用户流程","确定视觉方向","组装原型","检查易用性","准备演示摘要"]
-positions = [(54,102),(172,55),(172,150),(290,102),(408,55),(408,150)]
+positions = [(50,139),(157,83),(185,198),(290,128),(405,58),(425,188)]
 nodes = []
 edges = []
 for i, task in enumerate(graph["tasksPreview"]):
     x,y = positions[i]
     prereqs = task["dependsOn"]
     text = titles[i] + (" · 等待 " + "、".join(prereqs) if prereqs else " · 可领取")
-    nodes.append(f'<g role="button" tabindex="0" aria-label="{task["taskId"]} {text}" aria-pressed="{str(i==0).lower()}" data-detail="{text}"><rect x="{x-40}" y="{y-18}" width="80" height="36" rx="7"/><text x="{x}" y="{y+5}" text-anchor="middle">{task["taskId"]}</text></g>')
+    task_id = task["taskId"]
+    nodes.append(f'<g role="button" tabindex="0" aria-label="{task_id} {text}" aria-pressed="{str(i==0).lower()}" data-detail="{text}"><title>{task_id} {text}</title><rect class="hit" x="{x-31}" y="{y-21}" width="62" height="42"/><circle cx="{x}" cy="{y}" r="6"/><text x="{x}" y="{y-14}" text-anchor="middle">{task_id}</text></g>')
     for dep in prereqs:
         px,py = positions[int(dep[-3:])-1]
         mid = (px+x)/2
-        edges.append(f'<path d="M{px+40},{py} C{mid},{py} {mid},{y} {x-40},{y}"/>')
+        edges.append(f'<path class="dependency" data-to="{task_id}" d="M{px},{py} C{mid},{py} {mid},{y} {x},{y}"/>')
+
+# Project a ruled surface behind the interactive dependency diagram.
+def surface(u, v):
+    ridge = math.exp(-((u - .50 - .23 * math.sin(5*v))/.25)**2)
+    wave = math.sin(7*u - 3*v + .4) * math.sin(math.pi*u)
+    return (6 + 430*u + 80*v, 142 + 103*v - 56*u - (82*ridge + 21*wave)*(.57+.43*math.sin(math.pi*v)))
+def path(points):
+    return "M" + " L".join(f"{x:.1f},{y:.1f}" for x,y in points)
+strips = []
+for k in range(43):
+    v = k/43
+    back = [surface(i/76,v) for i in range(77)]
+    front = [surface(i/76,(k+1)/43) for i in range(77)]
+    strips.append(f'<path d="{path(back+list(reversed(front)))} Z" fill="rgb({42+int(28*v)},{66+int(28*v)},183)"/><path d="{path(front)}" fill="none" stroke="#bbcbff" stroke-width=".75"/>')
+for k in range(61):
+    curve = [surface(k/60,i/52) for i in range(53)]
+    strips.append(f'<path d="{path(curve)}" fill="none" stroke="#afc2ff" stroke-width=".54" opacity=".74"/>')
 filters = ["全部", "记忆与检索", "宿主与插件", "协作与交付", "编辑工具"]
+symbols = {
+    "memorybread": '<rect x="4" y="6" width="16" height="13" rx="3"/><path d="M8 10h8m-8 4h5"/>',
+    "claude-mem": '<ellipse cx="12" cy="7" rx="8" ry="3"/><path d="M4 7v10c0 4 16 4 16 0V7M4 12c0 4 16 4 16 0"/>',
+    "deepseek-harness": '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="m7 9 3 3-3 3m6 0h4"/>',
+    "dsh-world": '<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3 12h18"/>',
+    "dsh-workflow-canvas": '<path d="M7 12h4V6h5m-5 6v6h5"/><rect x="2" y="10" width="5" height="4"/><rect x="16" y="4" width="5" height="4"/><rect x="16" y="16" width="5" height="4"/>',
+    "dsh-superagent-prototype": '<rect x="4" y="7" width="16" height="12" rx="3"/><path d="M12 7V3m-4 9h1m5 0h1m-6 4h6"/>',
+    "multica": '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M10 4v16m5-11h3m-3 4h3"/>',
+    "loopforge": '<path d="M4 12a8 8 0 0 1 14-5l2 2m0-5v5h-5M20 12a8 8 0 0 1-14 5l-2-2m0 5v-5h5"/>',
+    "planweave": '<path d="m5 12 7-7 7 7-7 7z"/><path d="M5 12h14M12 5v14"/>',
+    "html-workbench": '<path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 16"/>',
+}
 rows = []
 for key,name,cat,kind,desc,usage,state,result,source in projects:
     links = [("本机启动步骤",f"{REPO}#run-{key}"),("上游项目","https://github.com/"+source)]
@@ -48,12 +79,13 @@ for key,name,cat,kind,desc,usage,state,result,source in projects:
     if key in {"loopforge","multica"}:
         links.append(("查看部署检查","https://github.com/SteinsGatee/agent-learning/actions/workflows/services.yml"))
     actions = " ".join(f'<a href="{escape(url)}">{title}</a>' for title,url in links)
-    rows.append(f'<div class="project-row"><details class="item" id="{key}" data-category="{cat}"><summary><div><span class="type">{cat} / {kind}</span><h3>{escape(name)}</h3></div><span class="desc">{desc}</span><span class="state">{state}</span><span class="toggle" aria-hidden="true">+</span></summary><div class="inner"><h4>可以怎么用</h4><p>{usage}</p><h4>这次跑到了哪里</h4><p>{result}</p>{media}<div>{actions}</div></div></details><a class="cloud-run" href="cloud/?project={key}" aria-label="在浏览器运行 {name}">浏览器启动</a></div>')
+    icon = f'<svg viewBox="0 0 24 24" aria-hidden="true">{symbols[key]}</svg>'
+    rows.append(f'''<div class="project-row"><details class="item" id="{key}" data-category="{cat}"><summary><span class="project-icon">{icon}</span><div class="name"><h3>{escape(name)}</h3><span class="type">{cat} · {kind}</span></div><span class="desc">{desc}</span><span class="toggle" aria-hidden="true"></span></summary><div class="inner"><h4>可以怎么用</h4><p>{usage}</p><h4>实测结果 <small>{state}</small></h4><p>{result}</p>{media}<div class="links">{actions}</div></div></details><a class="cloud-run" href="cloud/?project={key}" aria-label="在浏览器运行 {name}">浏览器启动 <span aria-hidden="true">↗</span></a></div>''')
 buttons = ''.join(f'<button type="button" data-category="{f}" aria-pressed="{str(i==0).lower()}">{f}</button>' for i,f in enumerate(filters))
 (DOCS / "index.html").write_text(f'''<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="十个 Agent 项目的中文学习手册，收录用途、运行入口和实测结果。"><title>Agent 学习手册 · Agent Learning</title><link rel="stylesheet" href="style.css"><script defer src="app.js"></script></head>
-<body><a class="skip" href="#catalog">跳到项目目录</a><header><div class="wrap"><a class="brand" href="./"><span class="mark" aria-hidden="true"></span>Agent Learning</a><nav aria-label="主导航"><a href="cloud/">云工作区</a><a href="{REPO}">GitHub</a></nav></div></header>
-<main class="wrap"><section class="hero" aria-labelledby="title"><div><h1 id="title"><em>Agent</em> 学习手册</h1><p>从记住一次对话，到把任务交给一组助手。选一个项目，在 GitHub 云工作区打开它的原版界面，也能查看用途和实测记录。</p><a class="button" href="#catalog">浏览 10 个项目</a></div>
-<figure class="graph"><figcaption><span class="graph-title">PlanWeave</span><span class="graph-meta">示例任务图 · 点选节点</span></figcaption><svg viewBox="0 0 462 205" aria-label="六个任务的依赖图">{''.join(edges + nodes)}</svg><div class="graph-foot"><span id="task-info" aria-live="polite">实现示例改动 · 可领取</span><a href="#planweave">查看项目</a></div></figure></section>
-<section id="catalog"><div class="heading"><h2>项目目录</h2><span class="counter" aria-live="polite">10</span></div><div class="tools" aria-label="按用途筛选">{buttons}</div>{''.join(rows)}</section></main><footer><div class="wrap"><span>Agent Learning · 个人学习手册</span><a href="data/cloud-check.json">12 月 2 日云端试跑记录 · 10 / 10 已启动</a></div></footer></body></html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#243eb5"><meta name="description" content="十个 Agent 开源项目的中文学习手册，收录用途、运行入口和实测结果。"><title>Agent 学习手册 · Agent Learning</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="assets/motion/home.css"><script defer src="app.js"></script><script type="module" src="assets/motion/home.js"></script></head>
+<body><a class="skip" href="#catalog">跳到项目目录</a><header class="wrap"><a class="brand" href="./"><i class="mark" aria-hidden="true"><b></b><b></b><b></b></i>Agent Learning</a><nav aria-label="主导航"><a href="cloud/">云工作区</a><a href="{REPO}">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main class="wrap"><section class="hero" aria-labelledby="title"><div class="hero-copy"><h1 id="title"><em>Agent</em><span>学习手册</span></h1><p>十个开源项目，一本实验笔记。<br>从跨会话记忆到多助手协作，挑一个动手试试。</p><div id="magnet"><a class="button" href="#catalog">浏览项目 <span aria-hidden="true">↓</span></a></div></div>
+<figure class="graph"><figcaption><span class="graph-title">PlanWeave</span><span>交互任务图</span></figcaption><svg class="terrain" viewBox="-12 0 545 258" aria-label="PlanWeave 示例的六项任务依赖图"><g class="surface" aria-hidden="true">{''.join(strips)}</g><g class="routes">{''.join(edges)}</g>{''.join(nodes)}</svg><div class="graph-foot"><span id="task-info" aria-live="polite">实现示例改动 · 可领取</span><a href="#planweave">查看项目</a></div></figure></section>
+<section id="catalog"><div class="catalog-head"><div class="heading"><h2>项目目录</h2><span class="counter" aria-live="polite">10</span></div><div class="tools" aria-label="按用途筛选">{buttons}</div></div>{''.join(rows)}</section></main><footer class="wrap"><span>Agent Learning</span><a href="data/cloud-check.json">2026.12.02 · 云端试跑记录 ↗</a></footer></body></html>
 ''')
