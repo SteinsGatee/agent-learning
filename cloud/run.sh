@@ -38,6 +38,12 @@ open_web() {
   echo "正在云桌面中打开原版界面"
   nohup google-chrome-stable --disable-dev-shm-usage --no-first-run --no-default-browser-check --password-store=basic \
     --user-data-dir="$state/chrome" --new-window "$1" </dev/null > "$state/chrome.log" 2>&1 9>&- &
+  for attempt in {1..40}; do
+    if xwininfo -root -tree | grep -Ei 'google-chrome|Google Chrome|Chromium' >/dev/null; then return; fi
+    sleep 1
+  done
+  echo '服务已启动，但云桌面没有显示 Chromium 窗口。请查看 .local/cloud/chrome.log。' >&2
+  return 1
 }
 ensure_node_tools() {
   if [[ ! -x "$root/.local/tools/node_modules/.bin/pnpm" ]]; then
@@ -110,6 +116,7 @@ case "$slug" in
     ;;
  memorybread)
     bash cloud/memorybread.sh
+    open_web http://127.0.0.1:1420/
     ;;
 esac
 echo '已就绪，请在云桌面中操作。'

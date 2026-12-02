@@ -1,9 +1,16 @@
 name: Verify cloud launchers
-on: workflow_dispatch
+on:
+  workflow_dispatch:
+    inputs:
+      container_only:
+        description: Only verify the full Codespaces environment
+        type: boolean
+        default: false
 permissions:
   contents: read
 jobs:
   original:
+    if: ${{ !inputs.container_only }}
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     strategy:
@@ -64,3 +71,4 @@ jobs:
             google-chrome-stable --version
             rustc --version
             node --version
+            python3 cloud/verify-hub.py
