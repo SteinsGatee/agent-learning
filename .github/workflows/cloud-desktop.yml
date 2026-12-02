@@ -1,0 +1,27 @@
+name: Verify Linux desktop applications
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  memorybread:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - run: git submodule update --init --depth 1 projects/memorybread
+      - name: Install desktop libraries
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev libgtk-3-dev librsvg2-dev libxdo-dev xvfb
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Build original React UI
+        working-directory: projects/memorybread/desktop-ui
+        run: npm ci && npm run build
+      - name: Build original Linux core
+        working-directory: projects/memorybread/core-engine
+        run: cargo build --locked --bin memory-bread
+      - name: Build original desktop shell
+        working-directory: projects/memorybread/desktop-ui/src-tauri
+        run: cargo build --locked
