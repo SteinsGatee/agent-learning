@@ -35,7 +35,7 @@ jobs:
           curl -fsS http://127.0.0.1:7071/health -o /dev/null
           curl -fsS http://127.0.0.1:8001/health -o /dev/null
           google-chrome --headless --disable-gpu --no-first-run --disable-dev-shm-usage --virtual-time-budget=5000 --dump-dom http://127.0.0.1:1420/ > /tmp/memorybread.html
-          python3 -c 'from pathlib import Path;import re;s=Path("/tmp/memorybread.html").read_text();assert re.search(r"<div id="root">\s*<",s)'
+          python3 -c 'from pathlib import Path;import re;s=Path("/tmp/memorybread.html").read_text();assert re.search(r"<div id=.root.>\s*<",s)'
       - name: Diagnostic errors
         if: failure()
         run: |
