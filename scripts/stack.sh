@@ -7,7 +7,7 @@ case "${1:-}" in
     cd "$root/projects/multica"
     umask 077
     if [[ ! -f .env ]]; then
-      printf 'JWT_SECRET=%s\nPOSTGRES_PASSWORD=%s\nDO_NOT_TRACK=1\nMULTICA_IMAGE_TAG=0.13.0\n' "$(openssl rand -hex 32)" "$(openssl rand -hex 24)" > .env
+      printf 'JWT_SECRET=%s\nPOSTGRES_PASSWORD=%s\nDO_NOT_TRACK=1\nMULTICA_IMAGE_TAG=v0.13.0\n' "$(openssl rand -hex 32)" "$(openssl rand -hex 24)" > .env
     fi
     docker compose -p agent-learning-multica -f docker-compose.selfhost.yml up -d
     ;;
