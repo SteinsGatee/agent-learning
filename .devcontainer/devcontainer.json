@@ -1,0 +1,19 @@
+{
+  "name": "Agent Learning · 十个原版项目",
+  "build": { "dockerfile": "Dockerfile" },
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": { "version": "24" },
+    "ghcr.io/devcontainers/features/rust:1": { "version": "stable" },
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {},
+    "ghcr.io/devcontainers/features/desktop-lite:1": { "password": "noPassword", "webPort": "6080" }
+  },
+  "remoteUser": "vscode",
+  "forwardPorts": [8310, 6080],
+  "portsAttributes": {
+    "8310": { "label": "Agent Learning · 项目启动台", "onAutoForward": "openBrowser" },
+    "6080": { "label": "原版应用 · 云桌面", "onAutoForward": "silent" }
+  },
+  "otherPortsAttributes": { "onAutoForward": "ignore" },
+  "postStartCommand": "bash cloud/start-hub.sh",
+  "hostRequirements": { "cpus": 4, "memory": "8gb", "storage": "32gb" }
+}
