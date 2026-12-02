@@ -6,13 +6,16 @@ jobs:
   memorybread:
     runs-on: ubuntu-24.04
     timeout-minutes: 45
+    env:
+      CARGO_PROFILE_DEV_DEBUG: '0'
+      CARGO_INCREMENTAL: '0'
     steps:
       - uses: actions/checkout@v4
       - run: git submodule update --init --depth 1 projects/memorybread
       - name: Install desktop libraries
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev libgtk-3-dev librsvg2-dev libxdo-dev xvfb
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libayatana-appindicator3-dev libgtk-3-dev librsvg2-dev libxdo-dev libpipewire-0.3-dev libclang-dev libxcb-randr0-dev libxcb-shm0-dev xvfb
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
