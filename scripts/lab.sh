@@ -37,11 +37,10 @@ case "${1:-}" in
     exec "$cli" --project-root .local/example graph inspect --view summary --json
     ;;
   claude-mem)
-    mkdir -p .local/claude-home .local/claude-data
+    mkdir -p .local/claude-data
     bun_bin="$(command -v bun || true)"
     [[ -n "$bun_bin" ]] || bun_bin="$HOME/.bun/bin/bun"
     export CLAUDE_MEM_DATA_DIR="$root/.local/claude-data" CLAUDE_MEM_WORKER_PORT=37779 CLAUDE_MEM_WORKER_HOST=127.0.0.1 DO_NOT_TRACK=1
-    export HOME="$root/.local/claude-home"
     exec "$bun_bin" -e 'const {WorkerService}=require("./projects/claude-mem/plugin/scripts/worker-service.cjs"); new WorkerService().start().catch(e=>{console.error(e);process.exit(1)})'
     ;;
   html-workbench)

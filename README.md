@@ -21,7 +21,7 @@ cd agent-learning
 <a id="run-multica"></a>
 ### Multica · 团队看板
 
-使用 Docker 与 Compose 执行 `scripts/stack.sh multica`，打开 [本机工作台](http://localhost:3000)。后台 API 的 [健康检查](http://localhost:8080/health) 可检验数据库连接与服务状态。测试使用 v0.13.0 官方镜像，GitHub 的临时运行器已完成启动检查。首次登录按 [上游自托管手册](https://github.com/multica-ai/multica/blob/main/SELF_HOSTING.md) 获取验证码。首页展示的 [工作台概览图](https://github.com/multica-ai/multica/blob/main/apps/docs/public/images/docs/workspace-overview.webp) 由 Multica 项目提供。
+使用 Docker 与 Compose 执行 `scripts/stack.sh multica`，打开 [本机工作台](http://localhost:3000)。后台 API 的 [健康检查](http://localhost:8080/health) 可检验数据库连接与服务状态。测试使用 v0.13.0 官方镜像，GitHub 的临时运行器已完成启动检查。这台 Mac 也启动了独立的 PostgreSQL 17、后端和前端，登录页与健康接口均返回 200。首次登录按 [上游自托管手册](https://github.com/multica-ai/multica/blob/main/SELF_HOSTING.md) 获取验证码。首页展示的 [工作台概览图](https://github.com/multica-ai/multica/blob/main/apps/docs/public/images/docs/workspace-overview.webp) 由 Multica 项目提供。
 
 <a id="run-deepseek-harness"></a>
 ### DeepSeek Harness · 工作台
@@ -46,7 +46,7 @@ cd agent-learning
 <a id="run-loopforge"></a>
 ### Tencent LoopForge · 交付流程
 
-使用 Docker 与 Compose 执行 `scripts/stack.sh loopforge`，打开 [本机 LoopForge](http://127.0.0.1:8090)。首个账号成为管理员。登录后进入演示项目，选择 **Platform check · script & approval** 即可尝试脚本与审批。GitHub 部署检查启动了平台及 MySQL 并读取首页。实测范围尚未覆盖审批全流程和模型任务。
+使用 Docker 与 Compose 执行 `scripts/stack.sh loopforge`，打开 [本机 LoopForge](http://127.0.0.1:8090)。首个账号成为管理员。登录后进入演示项目，选择 **Platform check · script & approval** 即可尝试脚本与审批。GitHub 部署检查启动了平台及 MySQL 并读取首页。本机的原生服务也已连接 MySQL，首页和健康接口返回 200。本机任务沙箱需要可用的 Docker，审批全流程和模型任务尚未实测。
 
 <a id="run-planweave"></a>
 ### PlanWeave · 任务图
@@ -56,12 +56,12 @@ cd agent-learning
 <a id="run-claude-mem"></a>
 ### Claude-Mem · 跨会话记忆
 
-安装 Bun 后执行 `scripts/lab.sh claude-mem`，打开 [本机记忆查看器](http://127.0.0.1:37779)。本示例使用独立数据库，便于观察读写，也避免把日常会话混进示例。要接入实际编程工具，可按 [上游说明](https://github.com/thedotmack/claude-mem#quick-start) 选择集成。
+安装 Bun 后执行 `scripts/lab.sh claude-mem`，打开 [本机记忆查看器](http://127.0.0.1:37779)。本示例使用独立数据库，已写入并读回「Agent Learning 学习卡」。要接入实际编程工具，可按 [上游说明](https://github.com/thedotmack/claude-mem#quick-start) 选择集成。
 
 <a id="run-html-workbench"></a>
 ### HTML Workbench · 可视化编辑
 
-需要 Python 3.9 或更高版本。执行 `scripts/lab.sh html-workbench`，打开 JSON 输出的 url。你可以在编辑器里直接改学习卡、预览并保存到本机副本。同一个文件也有 [在线预览](https://steinsgatee.github.io/agent-learning/examples/notebook.html)。
+需要 Python 3.9 或更高版本。执行 `scripts/lab.sh html-workbench`，打开 JSON 输出的 url。你可以在编辑器里直接改学习卡、预览并保存到本机副本。上游 66 项服务与保存测试通过。同一个文件也有 [在线预览](https://steinsgatee.github.io/agent-learning/examples/notebook.html)。
 
 ## 更新学习首页
 
