@@ -4,7 +4,7 @@
  const project=items.find(([slug])=>slug===id);
  if(project){document.querySelector('#title').textContent=project[1];document.querySelector('#chosen').textContent=project[1];document.title=project[1]+' · 浏览器运行原版';}
  const notes={
-  'memorybread':'记忆面包的屏幕采集和 Apple Vision OCR 依赖 macOS。Linux 云环境可用的组件以启动台说明为准。',
+  'memorybread':'记忆面包的屏幕采集和 Apple Vision OCR 依赖 macOS。云版运行原版界面、Rust 核心、模型管理和创作服务。',
   'planweave':'云桌面中打开的是官方 Linux 桌面应用。任务文件留在你的工作区里。',
   'dsh-superagent-prototype':'真实 GitHub 工单需要配置专用机器人账号。',
   'dsh-world':'和 Workflow Canvas 共用 DeepSeek Harness 工作台。进入后打开世界控制台。',

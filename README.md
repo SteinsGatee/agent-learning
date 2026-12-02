@@ -15,7 +15,7 @@
 
 | 项目 | 云电脑上运行的内容 |
 | --- | --- |
-| MemoryBread | 上游 React 界面和 Rust 核心。macOS 屏幕权限、Apple Vision OCR 和本地模型边车不在 Linux 云版本中。 |
+| MemoryBread | 上游 React 界面、Rust 核心、模型管理 API 与创作 API。macOS 屏幕采集和 Apple Vision OCR 仅在受支持的 Mac 上运行。模型推理和向量索引需另行配置。 |
 | Claude-Mem | 上游 Worker、SQLite 和可查询的记忆查看器。与 Claude Code 等客户端的集成按需设置。 |
 | DeepSeek Harness | 官方 Web 工作台。对话需在自己的工作区登录或提供模型配置。 |
 | DSH World、DSH Workflow Canvas | 同一官方 Harness 中的两个原版插件，分别从设置和会话右侧面板使用。 |
@@ -31,6 +31,8 @@ Multica 在云工作区终端查看最近的登录日志：
 cd projects/multica
 docker compose -p agent-learning-multica -f docker-compose.selfhost.yml logs --tail 50 backend
 ```
+
+[Linux 桌面与原版应用检查](https://github.com/SteinsGatee/agent-learning/actions/runs/46837648730) · [从启动台打开云桌面窗口的端到端检查](https://github.com/SteinsGatee/agent-learning/actions/runs/46838232058) · [MemoryBread 四项云端组件检查](https://github.com/SteinsGatee/agent-learning/actions/runs/46838447557)
 
 ## 在本机独立重跑
 
