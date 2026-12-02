@@ -2,16 +2,16 @@
 
 [打开学习首页](https://steinsgatee.github.io/agent-learning/) · [十个项目的云端启动记录](https://steinsgatee.github.io/agent-learning/data/cloud-check.json) · [查看服务部署检查](https://github.com/SteinsGatee/agent-learning/actions/runs/46833945894)
 
-按用途浏览十个项目，展开名称就能看到一个使用场景和实测结果。页首的 PlanWeave 任务图可以点选，各节点及依赖来自 CLI 的真实输出。GitHub Pages 提供公开目录，GitHub Codespaces 提供登录后的 Linux 云电脑。点击项目旁的「浏览器启动」，十个项目可共用一个云工作区。
+按用途浏览十个项目，展开名称就能看到一个使用场景和实测结果。页首的 PlanWeave 任务图可以点选，各节点及依赖来自 CLI 的真实输出。每个项目旁的「完整 README」打开对应源码版本的上游全文，有中文时优先中文。「网页直开」提供 DSH Workflow Canvas 原版画布编辑、PlanWeave 示例依赖练习、HTML 学习卡的编辑与下载。这三项直接在浏览器运行。「本机运行」给出其余项目的原版启动方式。
 
-## 在浏览器运行原版
+## 可选的云工作区
 
 仓库所有者可以直接[进入已部署的私有启动台](https://agent-learning-4j74gjxpgx5p37qvv-8310.app.github.dev/)，或[恢复同一台云电脑](https://agent-learning-4j74gjxpgx5p37qvv.github.dev/)。以下为其他账号创建自己的实例时的步骤。
 
 1. [创建这个仓库的 Codespace](https://codespaces.new/SteinsGatee/agent-learning?quickstart=1)。首次构建会安装 Linux 桌面、Chrome、Docker、Rust 和 Node。可在 [我的 Codespaces](https://github.com/codespaces) 中恢复已有工作区。
 2. 打开端口 **8310** 的「原版项目启动台」，选项目并点击「启动原版」。若没有自动打开，在网页版编辑器底部 **Ports / 端口** 页签中打开 8310。
 3. 就绪后点击「打开云桌面」进入私有端口 **6080**。浏览器中运行真实的原版窗口。刷新、关闭标签后可回到同一个工作区，工作区停止后需先恢复。
-4. 在公开首页任一「浏览器启动」入口保存你的 **8310** 转发地址，之后可直接跳到所选项目。停止学习时可在 GitHub 停止 Codespace，费用与配额由账号的 GitHub 计划决定。
+4. 在公开首页展开项目，进入「云工作区原版（可选）」后保存你的 **8310** 转发地址，之后可直接跳到所选项目。停止学习时可在 GitHub 停止 Codespace，费用与配额由账号的 GitHub 计划决定。
 
 | 项目 | 云电脑上运行的内容 |
 | --- | --- |

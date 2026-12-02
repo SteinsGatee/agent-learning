@@ -2,6 +2,7 @@
 from html import escape
 import json
 import math
+from browser_pages import build_readers
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -51,7 +52,7 @@ for k in range(43):
 for k in range(61):
     curve = [surface(k/60,i/52) for i in range(53)]
     strips.append(f'<path d="{path(curve)}" fill="none" stroke="#afc2ff" stroke-width=".54" opacity=".74"/>')
-filters = ["全部", "记忆与检索", "宿主与插件", "协作与交付", "编辑工具"]
+filters = ["全部", "网页直开", "记忆与检索", "宿主与插件", "协作与交付", "编辑工具"]
 symbols = {
     "memorybread": '<rect x="4" y="6" width="16" height="13" rx="3"/><path d="M8 10h8m-8 4h5"/>',
     "claude-mem": '<ellipse cx="12" cy="7" rx="8" ry="3"/><path d="M4 7v10c0 4 16 4 16 0V7M4 12c0 4 16 4 16 0"/>',
@@ -64,10 +65,15 @@ symbols = {
     "planweave": '<path d="m5 12 7-7 7 7-7 7z"/><path d="M5 12h14M12 5v14"/>',
     "html-workbench": '<path d="m8 7-5 5 5 5m8-10 5 5-5 5m-3-13-2 16"/>',
 }
+build_readers(projects)
+direct = {'dsh-workflow-canvas':'canvas.html','planweave':'plan.html','html-workbench':'editor.html'}
 rows = []
 for key,name,cat,kind,desc,usage,state,result,source in projects:
     links = [("本机启动步骤",f"{REPO}#run-{key}"),("上游项目","https://github.com/"+source)]
-    links.insert(0, ("在浏览器运行原版", "cloud/?project="+key))
+    guide = "read/?project=" + key
+    launch = "play/" + direct[key] if key in direct else guide + "&view=local"
+    label = "网页直开" if key in direct else "本机运行"
+    links.insert(0, ("云工作区原版（可选）", "cloud/?project="+key))
     media = ""
     if key == "multica":
         media = '<a href="assets/multica-workspace.webp"><img loading="lazy" src="assets/multica-workspace.webp" alt="Multica 官方工作台概览，工单按处理阶段分栏。"></a>'
@@ -80,12 +86,12 @@ for key,name,cat,kind,desc,usage,state,result,source in projects:
         links.append(("查看部署检查","https://github.com/SteinsGatee/agent-learning/actions/workflows/services.yml"))
     actions = " ".join(f'<a href="{escape(url)}">{title}</a>' for title,url in links)
     icon = f'<svg viewBox="0 0 24 24" aria-hidden="true">{symbols[key]}</svg>'
-    rows.append(f'''<div class="project-row"><details class="item" id="{key}" data-category="{cat}"><summary><span class="project-icon">{icon}</span><div class="name"><h3>{escape(name)}</h3><span class="type">{cat} · {kind}</span></div><span class="desc">{desc}</span><span class="toggle" aria-hidden="true"></span></summary><div class="inner"><h4>可以怎么用</h4><p>{usage}</p><h4>实测结果 <small>{state}</small></h4><p>{result}</p>{media}<div class="links">{actions}</div></div></details><a class="cloud-run" href="cloud/?project={key}" aria-label="在浏览器运行 {name}">浏览器启动 <span aria-hidden="true">↗</span></a></div>''')
+    rows.append(f'''<div class="project-row"><details class="item" id="{key}" data-category="{cat}" data-browser="{str(key in direct).lower()}"><summary><span class="project-icon">{icon}</span><div class="name"><h3>{escape(name)}</h3><span class="type">{cat} · {kind}</span></div><span class="desc">{desc}</span><span class="toggle" aria-hidden="true"></span></summary><div class="inner"><h4>可以怎么用</h4><p>{usage}</p><h4>实测结果 <small>{state}</small></h4><p>{result}</p>{media}<div class="links">{actions}</div></div></details><div class="row-actions"><a class="read-link" href="{guide}" aria-label="{name} 完整 README">完整 README</a><a class="cloud-run" href="{launch}" aria-label="{name} {label}">{label} <span aria-hidden="true">↗</span></a></div></div>''')
 buttons = ''.join(f'<button type="button" data-category="{f}" aria-pressed="{str(i==0).lower()}">{f}</button>' for i,f in enumerate(filters))
 (DOCS / "index.html").write_text(f'''<!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#243eb5"><meta name="description" content="十个 Agent 开源项目的中文学习手册，收录用途、运行入口和实测结果。"><title>Agent 学习手册 · Agent Learning</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="assets/motion/home.css"><script defer src="app.js"></script><script type="module" src="assets/motion/home.js"></script></head>
-<body><a class="skip" href="#catalog">跳到项目目录</a><header class="wrap"><a class="brand" href="./"><i class="mark" aria-hidden="true"><b></b><b></b><b></b></i>Agent Learning</a><nav aria-label="主导航"><a href="cloud/">云工作区</a><a href="{REPO}">GitHub <span aria-hidden="true">↗</span></a></nav></header>
-<main class="wrap"><section class="hero" aria-labelledby="title"><div class="hero-copy"><h1 id="title"><em>Agent</em><span>学习手册</span></h1><p>十个开源项目，一本实验笔记。<br>从跨会话记忆到多助手协作，挑一个动手试试。</p><div id="magnet"><a class="button" href="#catalog">浏览项目 <span aria-hidden="true">↓</span></a></div></div>
+<body><a class="skip" href="#catalog">跳到项目目录</a><header class="wrap"><a class="brand" href="./"><i class="mark" aria-hidden="true"><b></b><b></b><b></b></i>Agent Learning</a><nav aria-label="主导航"><a href="#web">网页直开</a><a href="{REPO}">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main class="wrap"><section class="hero" aria-labelledby="title"><div class="hero-copy"><h1 id="title"><em>Agent</em><span>学习手册</span></h1><p>十个开源项目，一本实验笔记。<br>选「网页直开」立即动手，或展开项目读完整介绍。</p><div id="magnet"><a class="button" href="#catalog">浏览项目 <span aria-hidden="true">↓</span></a></div></div>
 <figure class="graph"><figcaption><span class="graph-title">PlanWeave</span><span>交互任务图</span></figcaption><svg class="terrain" viewBox="-12 0 545 258" aria-label="PlanWeave 示例的六项任务依赖图"><g class="surface" aria-hidden="true">{''.join(strips)}</g><g class="routes">{''.join(edges)}</g>{''.join(nodes)}</svg><div class="graph-foot"><span id="task-info" aria-live="polite">实现示例改动 · 可领取</span><a href="#planweave">查看项目</a></div></figure></section>
 <section id="catalog"><div class="catalog-head"><div class="heading"><h2>项目目录</h2><span class="counter" aria-live="polite">10</span></div><div class="tools" aria-label="按用途筛选">{buttons}</div></div>{''.join(rows)}</section></main><footer class="wrap"><span>Agent Learning</span><a href="data/cloud-check.json">2026.12.02 · 云端试跑记录 ↗</a></footer></body></html>
 ''')

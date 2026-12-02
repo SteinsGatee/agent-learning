@@ -1,0 +1,194 @@
+{
+  "memorybread": {
+    "name": "MemoryBread",
+    "repo": "xiaoyao5137/memorybread",
+    "commit": "76f03da13f7aa8bceb800d1e7ce5f95553f94949",
+    "documents": [
+      {
+        "path": "README.md",
+        "lang": "中文"
+      }
+    ],
+    "description": "把每天看过、写过的内容整理成可以回查的工作记忆。",
+    "usage": "例如写周报时，可以从本机时间线找回当天处理的资料。首次使用时由你选择采集范围。",
+    "state": "云端组件已验证",
+    "result": "GitHub Linux 环境已运行上游 React 界面、Rust 核心、模型管理和创作服务。Apple 芯片 Mac 上也已打开 0.4.4 桌面版。云电脑无法采集你 Mac 的屏幕，也无法使用 Apple Vision OCR。"
+  },
+  "claude-mem": {
+    "name": "Claude-Mem",
+    "repo": "thedotmack/claude-mem",
+    "commit": "cbe257694dbd8a7f1981b9e3d1b3a06001daf0e7",
+    "documents": [
+      {
+        "path": "docs/i18n/README.zh.md",
+        "lang": "中文",
+        "copy": "claude-mem/zh.md"
+      },
+      {
+        "path": "README.md",
+        "lang": "English",
+        "copy": "claude-mem/en.md"
+      }
+    ],
+    "description": "让编程助手下次开工时找回上次做过的事。",
+    "usage": "它可以把编程会话里的观察存进本地数据库。先看空白查看器，再决定要接入哪个编辑器。",
+    "state": "查看器已启动",
+    "result": "17.2.0 的 Worker 已建立独立 SQLite 数据库。通过写入接口保存了「Agent Learning 学习卡」，随后从观察列表读回了同一条记录。"
+  },
+  "deepseek-harness": {
+    "name": "DeepSeek Harness",
+    "repo": "deepseek-ai/deepseek-harness",
+    "commit": "841f76d3c51966375ebed9b25512ebce4ac02079",
+    "documents": [
+      {
+        "path": "README.zh.md",
+        "lang": "中文",
+        "copy": "deepseek-harness/zh.md"
+      },
+      {
+        "path": "README.md",
+        "lang": "English",
+        "copy": "deepseek-harness/en.md"
+      }
+    ],
+    "description": "给模型、工具和会话提供同一个可以扩展的工作台。",
+    "usage": "先打开一个新会话，看看模型选择器和右侧面板。下方的 World 和 Workflow Canvas 都安装在这个工作台里。",
+    "state": "工作台已启动",
+    "result": "GitHub Linux 和本机都已启动 0.2.2-rc.5 的工作台。模型选择和插件入口均已加载，真实模型对话还需要配置供应商。"
+  },
+  "dsh-world": {
+    "name": "DSH World",
+    "repo": "chenkezhen480/dsh-world",
+    "commit": "8b5d85bd12681c0b7a27543c0cd9c3143c3c486c",
+    "documents": [
+      {
+        "path": "README.md",
+        "lang": "中文",
+        "copy": "dsh-world/zh.md"
+      }
+    ],
+    "description": "给陪伴角色一个能保留记忆、日记和房间的世界。",
+    "usage": "在世界控制台里看角色所处的房间和记忆。跨渠道聊天、电脑操作和模型驱动的生活需单独配置。",
+    "state": "默认世界已验证",
+    "result": "0.8.7 已装入 Harness，世界列表接口返回 default。Mac 上的上游测试有 960 项通过、15 项跳过，3 项与 SnowLuma 进程检测相关的测试失败。"
+  },
+  "dsh-workflow-canvas": {
+    "name": "DSH Workflow Canvas",
+    "repo": "Wasabi2575/dsh-workflow-canvas",
+    "commit": "f96c3b4ef1f08d98121330d0a12723b368b181f5",
+    "documents": [
+      {
+        "path": "README.zh.md",
+        "lang": "中文",
+        "copy": "dsh-workflow-canvas/zh.md"
+      },
+      {
+        "path": "README.md",
+        "lang": "English",
+        "copy": "dsh-workflow-canvas/en.md"
+      }
+    ],
+    "description": "用节点和连线画出多个助手之间的分工。",
+    "usage": "一个节点写初稿，另一个节点审稿。你可以指定先后顺序，也可以设置在关键步骤停下来等人确认。",
+    "state": "画布插件已安装",
+    "result": "1.7.4 已装入 Harness，124 项上游测试通过。可在新会话的右侧面板添加 Workflow。模型驱动的整条工作流尚未执行。"
+  },
+  "dsh-superagent-prototype": {
+    "name": "DSH Superagent Prototype",
+    "repo": "deepseek-ai/dsh-superagent-prototype",
+    "commit": "8c32a9dc5d72c033816c6a8110b37f40cf94fba4",
+    "documents": [
+      {
+        "path": "README.md",
+        "lang": "English",
+        "copy": "dsh-superagent-prototype/en.md"
+      }
+    ],
+    "description": "把一个 GitHub 仓库里收到的请求变成待办事项。",
+    "usage": "它可以为每个请求开独立会话，完成后回到原讨论交付结果。研究原型使用专门的机器人账号。",
+    "state": "面板已启动",
+    "result": "独立 Harness 配置在 3082 端口启动。状态接口返回队列为空，并提示配置 GitHub 仓库。1,197 项上游测试通过。本次没有连接机器人账号或发起 PR。"
+  },
+  "multica": {
+    "name": "Multica",
+    "repo": "multica-ai/multica",
+    "commit": "4e34fa28ae62e31d2712cbc97640417b8f1e1140",
+    "documents": [
+      {
+        "path": "README.zh.md",
+        "lang": "中文",
+        "copy": "multica/zh.md"
+      },
+      {
+        "path": "README.md",
+        "lang": "English",
+        "copy": "multica/en.md"
+      }
+    ],
+    "description": "像给同事分派任务一样，把一张工单交给 AI 助手。",
+    "usage": "工作台把负责人、进度、讨论与交付结果放在同一张卡上。下面是你提供的官方概览图。",
+    "state": "看板已启动",
+    "result": "GitHub Linux 环境运行了 v0.13.0 的官方容器组合，Web 登录页和后端健康检查通过。首次使用需自行登录并创建工作区。"
+  },
+  "loopforge": {
+    "name": "Tencent LoopForge",
+    "repo": "Tencent/LoopForge",
+    "commit": "502994f3263686e1f992b3842cdb91926b00bc27",
+    "documents": [
+      {
+        "path": "README.zh-CN.md",
+        "lang": "中文",
+        "copy": "loopforge/zh.md"
+      },
+      {
+        "path": "README.md",
+        "lang": "English",
+        "copy": "loopforge/en.md"
+      }
+    ],
+    "description": "把开发、脚本检查和人工审批串成可重复的流程。",
+    "usage": "上游自带一个不用模型密钥的例子。脚本生成报告，人确认以后流程继续。",
+    "state": "平台已启动",
+    "result": "官方 Linux 容器组合在 GitHub 成功启动，平台连接 MySQL 并返回首页。本机也通过健康检查。云端使用 Docker 提供任务沙箱，模型任务和人工审批流程尚未实测。"
+  },
+  "planweave": {
+    "name": "PlanWeave",
+    "repo": "GaosCode/PlanWeave",
+    "commit": "42d38130590a0d29ee9dae9a95a4b62728a17f4d",
+    "documents": [
+      {
+        "path": "readme/README.zh-CN.md",
+        "lang": "中文",
+        "copy": "planweave/zh.md"
+      },
+      {
+        "path": "README.md",
+        "lang": "English",
+        "copy": "planweave/en.md"
+      }
+    ],
+    "description": "把大计划拆成彼此依赖、可以逐项领取的小任务。",
+    "usage": "从一个简单改动开始，两项工作并行，之后再合并成原型。页首的任务图来自这次真实导入的示例。",
+    "state": "示例已运行",
+    "result": "官方 Linux 桌面版 0.5.0 已在远程图形环境打开。CLI 导入官方示例，读出 6 个任务、7 个工作块、1 个评审块和 0 个诊断问题。"
+  },
+  "html-workbench": {
+    "name": "HTML Workbench",
+    "repo": "alienzhou/html-workbench",
+    "commit": "33c11b700cc93777e9c651d022f0ed52c556ab6a",
+    "documents": [
+      {
+        "path": "README.zh-CN.md",
+        "lang": "中文"
+      },
+      {
+        "path": "README.md",
+        "lang": "English"
+      }
+    ],
+    "description": "直接在浏览器里改 HTML 页面，再把修改存回文件。",
+    "usage": "打开示例学习卡，选中文字修改，再切到预览检查。编辑服务只指向本次示例目录。",
+    "state": "编辑器已启动",
+    "result": "示例文件通过自包含校验，0 个错误、0 个警告。浏览器打开了示例副本，能看到图层、预览与保存控件。上游 66 项服务与保存测试通过。"
+  }
+}
