@@ -18,6 +18,12 @@
 
 还可以从 [Shelf Pilot](https://steinsgatee.github.io/shelf-pilot/) 的待办页导出未完成事项，交给 Daymark 排程。把经营简报和另一份不同来源的记录导入 Crew Lab，检查冲突后再决定如何交付。
 
+## 本机微调实验
+
+**[Agent Atelier 训练报告](https://steinsgatee.github.io/agent-learning/agent-atelier/)** · [复现实验](agent-tuning/)
+
+同一个 Qwen3 0.6B 底座分别学习三种工具选择策略。在 [多智能体协作](https://steinsgatee.github.io/agent-learning/agent-atelier/#multi/5) 中看两名成员如何处理凭证缺失，在 [个人助理](https://steinsgatee.github.io/agent-learning/agent-atelier/#personal/8) 中检查拒绝投递的分支，在 [自进化策略](https://steinsgatee.github.io/agent-learning/agent-atelier/#evolve/6) 中看公开订单通过后仍然需要撤回的情况。网页提供 20 条默认场景的实际运行记录。下载源码后可以在 Apple Silicon 上训练，调整场景参数，再比较原始模型和微调版。
+
 ## 可选的云工作区
 
 仓库所有者可以直接[进入已部署的私有启动台](https://agent-learning-4j74gjxpgx5p37qvv-8310.app.github.dev/)，或[恢复同一台云电脑](https://agent-learning-4j74gjxpgx5p37qvv.github.dev/)。以下为其他账号创建自己的实例时的步骤。
