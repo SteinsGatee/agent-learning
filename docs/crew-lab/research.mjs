@@ -103,22 +103,33 @@ export function indexSources(sources) {
 // Exact, deliberately conservative matching. Identical wording + unit, one number.
 const quantity =
   /([+-]?(?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?)\s*(万元|亿元|人民币|百分点|小时|分钟|毫秒|单|件|人|元|次|天|笔|家|份|个|秒|倍|%|ms\b|orders?\b|units?\b|users?\b|days?\b|hours?\b)/giu;
+// Shelf Pilot emits currency symbols before the amount, with the sign before
+// the symbol. Accept either sign position, and never compare across currencies.
+const currencyAmount =
+  /([+-]?)\s*(us\$|[£¥€$]|cny|gbp|usd|eur)\s*([+-]?)\s*((?:\d{1,3}(?:,\d{3})+|\d+)(?:\.\d+)?)(?!\d|[.,]\d)(?:\s*元)?/giu;
+const currencies = { '£': 'GBP', '¥': 'CNY', '€': 'EUR', '$': 'USD', 'us$': 'USD' };
 export function measure(text) {
-  const clean = norm(text)
-    .replace(/[*_]/g, '')
-    .replace(/\u2212\s*(?=\d)/gu, '-');
-  const hits = [...clean.matchAll(quantity)];
-  if (hits.length !== 1) return null;
-  const match = hits[0];
+  const clean = norm(text).replace(/[*_]/g, '').replace(/\u2212\s*/gu, '-');
+  const amounts = [...clean.matchAll(currencyAmount)];
+  if (amounts.length > 1) return null;
+  const units = [...clean.replace(currencyAmount, ' ').matchAll(quantity)];
+  if (amounts.length + units.length !== 1) return null;
+  const match = amounts[0] ?? units[0];
   const descriptor = clean
     .slice(0, match.index)
     .replace(/(?:\s*(?:[:=]|为|共计|达到|合计|\bis\b|\bwas\b))?\s*$/, '')
     .trim();
   if (descriptor.length < 2 || descriptor.length > 54 || /[。，;；]/.test(descriptor)) return null;
-  const unit = match[2].toLowerCase(),
-    value = Number(match[1].replaceAll(',', ''));
+  let unit = match[2].toLowerCase(), amount = match[1];
+  if (amounts.length) {
+    if (match[1] && match[3]) return null;
+    amount = (match[1] || match[3]) + match[4];
+    unit = currencies[unit] || unit.toUpperCase();
+  }
+  const value = Number(amount.replaceAll(',', ''));
   if (!Number.isFinite(value)) return null;
-  return { key: descriptor.replace(/\s+/g, '') + '|' + unit, label: descriptor, value, unit };
+  const keyUnit = unit === '元' || unit === '人民币' ? 'CNY' : unit;
+  return { key: descriptor.replace(/\s+/g, '') + '|' + keyUnit, label: descriptor, value, unit };
 }
 
 const risk =
@@ -296,6 +307,11 @@ export function publish(topic, agents, sources, draft) {
     for (const note of draft.notes) out.push('- ' + escaped(note));
     out.push('');
   }
+  // The source credit is metadata, independent of ranking and human cuts.
+  // Only reproduce the known attribution when it is present verbatim in D1.
+  const lastLine = sources[0]?.text.trimEnd().split(/\r\n?|\n/).at(-1);
+  if (lastLine === 'Chen, D. (2015). Online Retail · UCI · https://doi.org/10.24432/C5BW33 · CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ · 已筛选、去标识并汇总。')
+    out.push('## 数据来源', '', lastLine, '');
   out.push('## 原文索引', '');
   for (const [id, r] of citations)
     out.push(

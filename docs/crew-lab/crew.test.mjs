@@ -305,3 +305,65 @@ test('reordered JSON object keys preserve replay equality, reordered evidence ch
   record.draft.accepted.reverse();
   assert.equal((await replay(record, local)).matches, false);
 });
+
+test('Shelf Pilot currency prefixes preserve cents, dates and either sign position', () => {
+  for (const [amount, value, unit] of [
+    ['-¥1,309.21', -1309.21, 'CNY'],
+    ['￥−1,309.21', -1309.21, 'CNY'],
+    ['− £361,712.98', -361712.98, 'GBP'],
+    ['+US$1,234.56', 1234.56, 'USD'],
+    ['$-1,234.56', -1234.56, 'USD'],
+    ['€12.01', 12.01, 'EUR'],
+    ['EUR 12.01', 12.01, 'EUR'],
+  ]) {
+    const hit = measure('2011-12-06 净额为 ' + amount + '。');
+    assert.equal(hit.value, value);
+    assert.equal(hit.unit, unit);
+    assert.equal(hit.label, '2011-12-06 净额');
+  }
+  assert.equal(measure('净额为 ￥100。').key, measure('净额为 100 元。').key);
+  assert.equal(measure('净额为 -£2.50，上期 £3.00。'), null);
+  assert.equal(measure('销售额 ¥132.00，共 3 单。'), null);
+});
+
+test('only differing values in the same currency are isolated, including cent differences', async () => {
+  const plan = storefront();
+  plan.sources = [
+    { name: '交易汇总.md', text: '核算 · 净额为 £361,712.98。\n核算 · 净额为 ¥77.20。' },
+    { name: '复核.md', text: '核算 · 净额为 −£361,712.98。\n核算 · 净额为 US$10.99。\n核算 · 净额为 €42.45。' },
+  ];
+  plan.agents = [{ ...plan.agents[0], required: '核算 ·', limit: 5 }];
+  const room = await run(plan);
+  assert.equal(room.status, 'approval');
+  const { accepted, disputes } = room.values.draft;
+  assert.equal(disputes.length, 1);
+  assert.deepEqual(disputes[0].items.map(i => i.metric.value), [361712.98, -361712.98]);
+  assert.deepEqual(accepted.map(r => measure(r.text).unit).sort(), ['CNY', 'EUR', 'USD']);
+  assert.ok(disputes[0].items[1].text.includes('−£361,712.98'));
+  plan.sources[1].text = '核算 · 净额为 £361,712.97。';
+  const changed = await run(plan);
+  assert.equal(changed.values.draft.disputes.length, 1);
+});
+
+test('source credit survives revisions and signed report replay, without leaking into private data', async () => {
+  const credit = 'Chen, D. (2015). Online Retail · UCI · https://doi.org/10.24432/C5BW33 · CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ · 已筛选、去标识并汇总。';
+  const plan = storefront();
+  plan.agents = [{ ...plan.agents[0], required: '核算 ·', doc: 0 }];
+  const source = '# 交易汇总\r\n核算 · 净额为 £361,712.98。\r\n核算 · 销售单共 651 单。';
+  plan.sources = [{ name: '交易汇总.md', text: source + '\r\n' + credit + '\r\n' }];
+  const room = await run(plan);
+  assert.equal(room.status,'approval');
+  assert.equal(room.values.markdown, undefined);
+  await room.decide({type:'return', remove:[room.values.draft.accepted[0].id]});
+  await room.decide({type:'approve'});
+  assert.equal(room.values.markdown.split(credit).length,2);
+  const result = await replay(room.record(),local);
+  assert.ok(result.matches);
+  assert.equal(result.session.status,'approval');
+  assert.equal(result.session.values.markdown,undefined);
+  plan.sources[0].text = source;
+  plan.topic = '股票代码 UCI 的自有销售报表';
+  const privateRoom = await run(plan);
+  await privateRoom.decide({type:'approve'});
+  assert.doesNotMatch(privateRoom.values.markdown,/CC BY|C5BW33|Chen, D\./);
+});
