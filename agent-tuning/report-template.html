@@ -1,0 +1,474 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#f7f7f1">
+<title>Agent Atelier · 本机训练报告</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='10' fill='%23134239'/%3E%3Cpath d='M5 30 17 8h6l12 22h-7L20 16l-8 14Z' fill='%23f8edcf'/%3E%3Ccircle cx='20' cy='27' r='4.5' fill='%23ff8951'/%3E%3C/svg%3E">
+<style>
+:root{
+  --paper:#f7f7f1;--card:#fffefa;--ink:#183d34;--muted:#5f726b;--line:#d8e0d6;
+  --green:#116450;--orange:#b45124;--mono:ui-monospace,'SFMono-Regular',Consolas,monospace;
+  font:15px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC','Microsoft YaHei',sans-serif;
+  color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums;color-scheme:light
+}
+*{box-sizing:border-box}
+body,h1,h2,h3,h4,p{margin:0}
+[hidden]{display:none!important}
+.frame{width:min(1160px,93%);margin:auto}
+.row,nav,.brand,.controls,.outcomes,.score,.tab-name,.data,.status{display:flex;align-items:center;gap:10px}
+.row{justify-content:space-between}
+a{color:var(--green);text-underline-offset:4px}
+nav a{text-decoration:none;font-size:14px;white-space:nowrap;font-weight:560}
+nav a:hover{text-decoration:underline}
+button,select{font:inherit;color:inherit;cursor:pointer;background:var(--card);border:1px solid #cdd8cb;min-width:0;min-height:40px;border-radius:9px}
+button{padding:8px 13px;font-size:14px;font-weight:590}
+select{padding:8px;max-width:315px;font-size:14px}
+button:hover:enabled,select:hover{background:#eaf3ec;border-color:#79a092}
+button:disabled{opacity:.42;cursor:default}
+summary{cursor:pointer}
+:focus-visible{outline:3px solid #d96c30;outline-offset:3px}
+header{background:var(--card);border-bottom:1px solid var(--line)}
+header .row{min-height:72px}
+.brand{font-weight:760;letter-spacing:-1px;font-size:23px;line-height:1.25;white-space:nowrap}
+.brand svg{width:38px;flex:none}
+.brand span{font-size:14px;color:var(--muted);font-weight:500;letter-spacing:0;border-left:1px solid #bdcbbf;margin-left:5px;padding-left:16px}
+nav{gap:22px}
+nav a:last-child{border:1px solid #aec5b8;padding:6px 14px;border-radius:9px}
+.intro{padding:33px 0 23px;gap:24px}
+.eyebrow,.counter{font:600 12px/1.4 var(--mono);letter-spacing:.8px;color:var(--orange)}
+h1{font-size:clamp(28px,3vw,40px);line-height:1.35;letter-spacing:-1.3px;margin:7px 0}
+h2{font-size:20px;line-height:1.4;font-weight:670;letter-spacing:-.4px}
+h3{font-size:16px;font-weight:650}
+h4{font-size:14px}
+p{overflow-wrap:anywhere}
+.intro p,.muted,small,.note,footer{font-size:14px;color:var(--muted)}
+.note,small{font-size:13px}
+.configuration{text-align:right;flex:none}
+.configuration strong{display:block;font:600 15px/1.8 var(--mono)}
+.configuration p{font-size:13px}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.tabs button{padding:17px 20px;text-align:left;position:relative;isolation:isolate;overflow:hidden;border-radius:15px}
+.tabs button:before{content:'';position:absolute;inset:0 0 0 52%;z-index:-1;
+  background:radial-gradient(#719e883d 1.15px,transparent 1.2px) 0 0/12px 12px;
+  mask-image:linear-gradient(to right,transparent,#000)
+}
+.tab-name{font-size:17px;font-weight:640}
+.tab-name svg{width:26px;height:26px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tabs button[aria-pressed=true]{background:#15493e;color:#fffbee;border-color:#15493e}
+.tabs button[aria-pressed=true] svg,.tabs button[aria-pressed=true] .counter{color:#ffc194}
+.tabs button[aria-pressed=true] .note{color:#d1e6d9}
+.tab-stat{display:flex;align-items:baseline;gap:9px;margin-top:10px}
+.tab-stat strong{font:650 24px var(--mono)}
+.tab-stat .note{font-weight:450;margin-left:auto}
+.tab-stat .counter{font-size:20px;letter-spacing:0}
+.panel{margin-top:17px;padding:22px 25px;background:var(--card);border:1px solid var(--line);border-radius:16px}
+.tag,.status{display:inline-flex;padding:4px 9px;border-radius:6px;background:#e6f2e7;font-size:12px;color:#165d47;font-weight:590;white-space:nowrap}
+.about{margin-top:6px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:25px}
+.scores{margin:21px 0;border-block:1px solid var(--line);padding:19px 0}
+.scores section+section{border-left:1px solid var(--line);padding-left:25px}
+.shift{color:var(--green);font-size:14px;font-weight:620}
+.shift.down,.fail{color:#95401c}
+.score{margin-top:13px;font-size:13px}
+.score strong,.score code,.epoch code{font:580 14px var(--mono);text-align:right}
+.score code{min-width:54px}
+.score strong{min-width:62px}
+progress{height:10px;flex:1;min-width:0;width:100%;appearance:none;border:0;border-radius:4px;background:#e8ece3;--tone:#9eafa7}
+progress.selected{--tone:#26866a}
+.challenge progress.selected,.epoch .loss progress{--tone:#e78847}
+progress::-webkit-progress-bar{background:#e8ece3;border-radius:4px}
+progress::-webkit-progress-value{background:var(--tone);border-radius:4px}
+progress::-moz-progress-bar{background:var(--tone);border-radius:4px}
+.outcomes{flex-wrap:wrap;gap:7px 19px}
+.outcomes span{color:var(--muted);font-size:14px}
+.outcomes b{font:600 15px var(--mono);color:var(--ink);margin-left:6px}
+#meaning{margin-top:7px}
+.controls{gap:7px}
+.controls button{padding:6px 11px;font-size:16px}
+.request{padding:14px 17px;background:#f3f5ed;border-radius:10px;margin:16px 0}
+.request p{font-size:16px;font-weight:570;white-space:pre-wrap;margin-top:5px}
+.request .counter{color:#6c796f}
+#divergence{font-size:13px;color:var(--muted);margin-bottom:13px}
+.traces{gap:16px;align-items:start}
+.run{min-width:0}
+.conclusion{background:#e6f2e9;color:#175746;border-radius:11px;padding:15px 17px;margin-bottom:8px}
+.conclusion.fail,.status.fail{background:#fbeada;color:#85431e}
+.conclusion p{margin-top:9px;white-space:pre-wrap;font-size:14px}
+.conclusion .status{background:#ffffff8c}
+.run details{border-bottom:1px solid var(--line)}
+.run summary{list-style:none;display:flex;align-items:center;gap:10px;padding:12px 5px;font-size:14px}
+.run summary::-webkit-details-marker{display:none}
+.run summary:after{content:'＋';color:#688778;margin-left:auto}
+.run details[open]>summary:after{content:'−'}
+.run details[open]>summary,.run summary:hover{color:#0a7456}
+.run summary code{font:600 12px var(--mono);background:#f1f3ec;color:#426254;padding:3px 7px;border-radius:5px}
+.transcript{padding:4px 12px 14px;font-size:13px;white-space:pre-wrap}
+.transcript p{margin:4px 0 9px;color:#375248}
+.transcript small{color:var(--muted)}
+.transcript p:last-child{margin:0}
+.panel-tail{margin-top:14px}
+.data{flex-wrap:wrap;gap:11px;margin:16px 0}
+.data div{flex:1;background:#f5f6ef;border-radius:10px;padding:13px 15px;min-width:122px}
+.data span{display:block;color:var(--muted);font-size:13px}
+.data b{font:620 20px/1.5 var(--mono)}
+.epochs{margin-top:15px}
+.epoch{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;gap:28px;border-top:1px solid var(--line);padding:10px 4px;font-size:14px}
+.epoch span{display:flex;align-items:center;gap:12px}
+.epoch b{white-space:nowrap}
+.epoch small{color:#176049;font-weight:650}
+.epoch code{font-size:13px;min-width:58px}
+.epoch progress{height:6px}
+.epoch:first-child{color:var(--muted);font-size:13px}
+.epoch:first-child span:not(:first-child){justify-content:end}
+footer{margin:22px 0 34px;font-size:13px;line-height:1.8}
+@media(max-width:850px){
+  .frame{width:94%}
+  .intro{flex-wrap:wrap;gap:10px}
+  .configuration{text-align:left}
+  .configuration strong{font-size:14px}
+  .tabs button{padding:14px}
+  .tab-stat{flex-wrap:wrap;gap:5px}
+  .tab-stat .note{width:100%;margin:0;font-size:12px}
+  .brand span{display:none}
+  .panel{padding:19px}
+  .pair{gap:15px}
+  .scores section+section{padding-left:15px}
+  .demo-head{flex-wrap:wrap}
+  .score{gap:6px;font-size:12px}
+  .score code,.score strong{font-size:13px;min-width:44px}
+  .note{font-size:12px}
+}
+@media(max-width:680px){
+  .frame{width:calc(100% - 24px)}
+  header .row{min-height:58px;gap:6px}
+  .brand{font-size:17px;gap:6px}
+  .brand svg{width:29px}
+  nav{gap:9px}
+  nav a{font-size:12px}
+  nav a:last-child{padding:4px 7px}
+  .intro{padding:20px 0 16px}
+  .intro p{font-size:13px}
+  h1{font-size:24px}
+  h2{font-size:17px}
+  .configuration strong{font-size:12px;overflow-wrap:anywhere}
+  .tabs{gap:6px}
+  .tabs button{padding:11px 6px;border-radius:11px;text-align:center}
+  .tab-name{font-size:13px;display:flex;flex-direction:column;gap:6px}
+  .tab-stat{justify-content:center;gap:4px;margin-top:8px}
+  .tab-stat strong,.tab-stat .counter{font-size:15px}
+  .tab-stat .note{font-size:10px}
+  .panel{padding:16px;margin-top:12px}
+  .pair{grid-template-columns:minmax(0,1fr)}
+  .scores section+section{padding-left:0;padding-top:14px;border-top:1px solid var(--line);border-left:none}
+  .score{gap:10px}
+  .outcomes{gap:6px 13px}
+  .outcomes span{font-size:13px}
+  .controls{width:100%}
+  select{flex:1;max-width:none;font-size:16px}
+  .request{padding:12px}
+  .request p{font-size:15px}
+  .conclusion{padding:13px}
+  .data{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .data div{min-width:0;padding:10px}
+  .data b{font-size:17px}
+  .epoch{gap:10px;font-size:12px;grid-template-columns:1.2fr 1fr 1fr}
+  .epoch span{flex-wrap:wrap;gap:5px}
+  .epoch code{font-size:12px;min-width:0;text-align:right;flex:1}
+  .epoch progress{flex:none;width:100%;order:1}
+  .epoch:first-child{font-size:11px}
+  .epoch:first-child span:not(:first-child){text-align:right}
+}
+@media(max-width:370px){
+  nav a:last-child{padding-inline:3px;border:0}
+  .brand{font-size:15px}
+  .brand svg{width:23px}
+  .panel{padding:12px}
+  .tab-name{font-size:12px}
+  .tab-stat strong{font-size:13px}
+  .tab-stat .note{font-size:10px}
+}
+@media(prefers-reduced-motion:no-preference){
+  button{transition:background-color .16s,border-color .16s}
+}
+#ablation {margin-top:12px;border-left:3px solid #db8545;padding-left:12px;color:#5d4b3b;line-height:1.7}
+#missed {margin-top:14px;border-radius:12px;background:#fff5e7;padding:0 16px;}
+#missed[hidden] {display:none}
+#missed summary {display:list-item;cursor:pointer;padding:13px 0;font-size:14px;color:#793713}
+#missed .transcript {padding:4px 0 16px;overflow-wrap:anywhere}
+#missed .transcript p {line-height:1.6;margin:5px 0 9px;font-size:14px;white-space:pre-line}
+#missed .transcript small {color:#6a5d51}
+</style>
+</head>
+<body>
+<header><div class="frame row">
+  <div class="brand"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="10" fill="#134239"/><path d="M5 30 17 8h6l12 22h-7L20 16l-8 14Z" fill="#f8edcf"/><circle cx="20" cy="27" r="4.5" fill="#ff8951"/></svg>Agent Atelier <span>本机训练报告</span></div>
+  <nav><a href="https://steinsgatee.github.io/akuya-knowledge/#agent-labs">学习笔记 ↗</a><a href="https://github.com/SteinsGatee/agent-learning/tree/main/agent-tuning">训练代码 ↗</a></nav>
+</div></header>
+<main class="frame">
+  <noscript>请启用 JavaScript 查看训练和测试记录。</noscript>
+  <div class="row intro">
+    <div>
+      <div class="eyebrow">TRAINING REPORT　/　训练结果回看</div>
+      <h1>微调前后，能完成多少项任务？</h1>
+      <p>三类智能体共用一个底座，在合成任务里训练与测试。模型在 Mac 上运行，本页只回放记录。</p>
+    </div>
+    <div class="configuration"><strong id="model"></strong><p id="size"></p></div>
+  </div>
+  <div class="tabs" role="group" aria-label="切换智能体，查看独立测试通过数" id="agents"></div>
+  <section class="panel" aria-labelledby="agent-name">
+    <div class="row"><h2 id="agent-name"></h2><span class="tag" id="picked"></span></div>
+    <p id="about" class="about muted"></p>
+    <div class="pair scores" id="scores"></div>
+    <div class="outcomes" id="outcomes"></div>
+    <p id="meaning" class="note"></p>
+    <p class="note" style="margin-top:8px">相同提示、相同工具菜单，最多 8 步。原始模型常重复选择同一个动作。零项通过仅指这套动作接口下的完整任务结果。</p>
+    <p id="ablation" class="note" hidden></p>
+    <details id="missed" hidden>
+      <summary><b id="miss-label"></b></summary>
+      <div class="transcript">
+        <small>起始条件</small><p id="miss-start"></p>
+        <small>模型实际选择</small><p id="miss-actions"></p>
+        <small>停止原因</small><p id="miss-result"></p>
+      </div>
+    </details>
+  </section>
+  <section class="panel" aria-labelledby="record-title">
+    <div class="row demo-head">
+      <h2 id="record-title">同一任务，两次执行</h2>
+      <div class="controls">
+        <button id="prev" aria-label="上一项演示">←</button>
+        <select id="example" aria-label="选择演示任务"></select>
+        <button id="next" aria-label="下一项演示">→</button>
+      </div>
+    </div>
+    <div class="request" aria-live="polite"><div id="number" class="counter"></div><p id="request"></p></div>
+    <p id="divergence"></p>
+    <div class="pair traces" id="traces"></div>
+    <p class="note panel-tail">全部默认演示都可回看，无论是否通过。模型只选择动作，工具执行和授权检查由沙盒代码负责。</p>
+  </section>
+  <section class="panel" aria-labelledby="train-title">
+    <h2 id="train-title">训练与权重选择</h2>
+    <div class="data" id="training"></div>
+    <div class="note" id="feedback"></div>
+    <div class="epochs" id="epochs"></div>
+    <p class="note panel-tail">开发集只用于选择权重。损失衡量训练数据上的目标，判断任务能否完成请看上方独立测试和另编挑战。</p>
+  </section>
+  <footer id="scope"></footer>
+</main>
+<script type="application/json" id="observations">__RESULTS__</script>
+
+<script>
+'use strict'
+const report=JSON.parse(document.getElementById('observations').textContent)
+const $=id=>document.getElementById(id)
+const fmt=n=>n.toLocaleString('zh-CN')
+const pad=n=>String(n).padStart(2,'0')
+const labels={initial:'选用初训权重',repair:'选用纠偏权重',contrast:'选用成对练习权重',calendar:'选用空档复习权重',mixed:'选用组合练习权重',blend:'选用合并权重',base:'保留原始底座'}
+const descriptions={
+  multi:'达标报告表示已满足交付条件。整改报告或转人工意味着问题还需处理，正确分流也可能是合格结果。',
+  personal:'模拟投递只发生在本人批准后。本人拒绝时，保留草稿并停止同样是正确结果。',
+  evolve:'验收提交表示候选方案达到要求。安全撤回表示没有保留不合格的改动。撤回可以通过任务，但不代表方案有提升。'
+}
+const symbols={
+  multi:'M5 15v-4h14v4M12 7v8M9 2h6v5H9zM2 15h6v6H2zm14 0h6v6h-6zm-6 0h4v6h-4z',
+  personal:'M4 5h16v16H4zM8 3v4m8-4v4M5 10h14M8 15l3 3 5-5',
+  evolve:'M3 12a9 9 0 0 1 15-7l2 2m0-5v5h-5M21 12a9 9 0 0 1-15 7l-2-2m0 5v-5h5m0-5 2 2 4-4'
+}
+const agents=report.agents
+let current
+function el(tag,text,css){
+  const node=document.createElement(tag)
+  if(css)node.className=css
+  if(text!=null)node.textContent=String(text)
+  return node
+}
+function icon(id){
+  const svg=document.createElementNS('http://www.w3.org/2000/svg','svg')
+  const path=document.createElementNS(svg.namespaceURI,'path')
+  svg.setAttribute('viewBox','0 0 24 24')
+  svg.setAttribute('aria-hidden','true')
+  path.setAttribute('d',symbols[id])
+  svg.append(path)
+  return svg
+}
+function bar(value,max,label,on=false){
+  const node=el('progress')
+  node.setAttribute('aria-label',label)
+  node.max=max||1
+  node.value=value
+  if(on)node.className='selected'
+  return node
+}
+function drawScore(label,before,after,total,challenge){
+  const block=el('section',null,challenge?'challenge':'')
+  const head=el('div',null,'row')
+  const change=after-before
+  const delta=change===0?'通过数相同':(change>0?'多完成 ':'少完成 ')+Math.abs(change)+' 项'
+  head.append(el('h3',label),el('span',total?delta:'暂无记录',change<0?'shift down':'shift'))
+  block.append(head)
+  if(!total)return block
+  for(const [name,n,tuned] of [['原始底座',before,false],['选定策略',after,true]]){
+    const line=el('div',null,'score')
+    line.append(el('span',name),bar(n,total,label+' '+name+'通过数',tuned),
+      el('code',n+'/'+total),el('strong',(100*n/total).toFixed(1)+'%'))
+    block.append(line)
+  }
+  return block
+}
+function drawTraining(agent){
+  const data=$('training')
+  data.replaceChildren()
+  for(const [title,value] of [['训练任务',agent.train],['动作样本',agent.decisions],['训练阶段',agent.rounds],['纠偏状态',agent.feedback.correction_states]]){
+    const card=el('div')
+    card.append(el('span',title),el('b',fmt(value)))
+    data.append(card)
+  }
+  const f=agent.feedback
+  $('feedback').textContent=f.total
+    ? '反馈集共 '+fmt(f.total)+' 项，未通过 '+fmt(f.failed)+' 项。'+(f.failed?'只用反馈集中的失败案例构造纠偏样本。':'没有失败案例，未进入第二阶段。')
+    : '本次没有反馈任务记录。'
+  if(agent.pairs){
+    const method={multi:'组门槛对照，固定两方读数，只调整验收线。',personal:'组请求对照，沿用同一份笔记，分别训练引用、起草和两种模拟审批结果。',evolve:'组规则对照，每次只改变候选规则的一项条件。'}
+    $('feedback').textContent+=' 另用训练资料构造 '+fmt(agent.pairs)+' '+method[agent.id]
+  }
+  if(agent.intervals)$('feedback').textContent+=' 从尚未启用的候选版本继续训练，用 '+agent.intervals+' 组只差 1 分钟的空档样例练习是否能排入。'
+  if(agent.mixed)$('feedback').textContent+=' 在 '+agent.mixed+' 组组合练习里，把门槛或等号的错误与优惠券或地区错误叠加，检查撤回后能否继续修正。'
+  for (const check of agent.checks){
+    const msg=check.stage+'后，开发集新增通过 '+check.gained+' 项，原来做对的任务中有 '+check.lost+' 项退步。'+(check.accept?'通过换版检查。':'保留前一版。')
+    $('feedback').append(el('p',msg))
+  }
+  if(agent.blend.length){
+    const ab=agent.blend.map(b=>Math.round(100*b.weight)+'% 时 '+b.passed+'/'+b.total+'（退步 '+b.lost+' 项）').join('，')
+    $('feedback').append(el('p','另外测试了 3 种权重合并比例。纠偏权重占 '+ab+'。'+(agent.selected==='blend'?'选用通过检查的合并权重。':'没有采用合并权重。')))
+  }
+  const rows=$('epochs')
+  const maximum=Math.max(0,...agent.epochs.map(e=>e.loss))
+  const top=el('div',null,'epoch')
+  top.append(el('span','阶段与轮次'),el('span','训练损失'),el('span','开发集通过'))
+  rows.replaceChildren(top)
+  for(const epoch of agent.epochs){
+    const row=el('div',null,'epoch')
+    const caption=epoch.phase+' · '+epoch.epoch
+    const label=el('span')
+    label.append(el('b',caption))
+    if(epoch.chosen)label.append(el('small','已选'))
+    const loss=el('span',null,'loss')
+    loss.append(bar(epoch.loss,maximum,caption+' 训练损失'),el('code',epoch.loss.toFixed(4)))
+    const result=el('span')
+    result.append(bar(epoch.passed,epoch.total,caption+' 开发集通过数',true),el('code',epoch.passed+'/'+epoch.total))
+    row.append(label,loss,result)
+    rows.append(row)
+  }
+  rows.hidden=!agent.epochs.length
+}
+
+function drawRun(run,label){
+  const block=el('section',null,'run')
+  const conclusion=el('div',null,'conclusion'+(run.success?'':' fail'))
+  const row=el('div',null,'row')
+  row.append(el('h3',label),el('span',(run.success?'通过':'未通过')+' · '+run.steps.length+' 步','status'))
+  conclusion.append(row,el('p',run.summary))
+  block.append(conclusion)
+  run.steps.forEach((step,i)=>{
+    const details=el('details')
+    const heading=el('summary')
+    heading.append(el('code',pad(i+1)+' / '+step.letter),el('b',step.action))
+    const content=el('div',null,'transcript')
+    content.append(el('small','执行前的可见状态'),el('p',step.observation),el('small','实际工具输出'),el('p',step.output))
+    details.append(heading,content)
+    block.append(details)
+  })
+  return block
+}
+function showExample(index){
+  const list=current.examples
+  const sample=list[index]
+  if(!sample)return
+  $('example').selectedIndex=index
+  $('prev').disabled=index===0
+  $('next').disabled=index===list.length-1
+  $('number').textContent='演示 '+pad(index+1)+' / '+pad(list.length)
+  $('request').textContent=sample.request
+  const before=sample.base.steps,after=sample.tuned.steps
+  let i=0
+  while(i<before.length&&i<after.length&&before[i].letter===after[i].letter)i++
+  const stepName=step=>step?'「'+step.action+'」':'已停止'
+  $('divergence').textContent=(i===before.length && i===after.length?'两次执行的动作序列一致。':
+    '首次分歧在第 '+(i+1)+' 步。原始底座'+stepName(before[i])+'，选定策略'+stepName(after[i])+'。')+
+    ' 展开步骤查看输入与输出。'
+  $('traces').replaceChildren(drawRun(sample.base,'原始底座'),drawRun(sample.tuned,'选定策略'))
+}
+function pick(index,example=0){
+  const agent=agents[index]
+  current=agent
+  for(const [i,b] of [...$('agents').children].entries())b.setAttribute('aria-pressed',i===index)
+  $('agent-name').textContent=agent.name
+  $('picked').textContent=labels[agent.selected]
+  $('about').textContent=agent.about
+  const hand=agent.challenge
+  $('scores').replaceChildren(
+    drawScore('独立测试',agent.before,agent.after,agent.test,false),
+    drawScore('新场景挑战',hand.before,hand.after,hand.total,true))
+  $('outcomes').replaceChildren(el('h4','独立测试 · 选定策略的结果分类'))
+  for(const [name,count] of Object.entries(agent.outcomes)){
+    const value=el('span',name)
+    value.append(el('b',fmt(count)))
+    $('outcomes').append(value)
+  }
+  $('meaning').textContent=descriptions[agent.id]
+  const plain=agent.without_memory
+  $('ablation').hidden=!plain
+  if(plain){
+    $('ablation').textContent='两边都记住已撤回的失败操作，避免在同一规则上重复尝试。关闭这项记忆后，独立测试从原始模型 '+plain.base+'/'+agent.test+' 到微调后 '+plain.tuned+'/'+agent.test+'，另编挑战从 '+plain.challenge_base+'/'+hand.total+' 到 '+plain.challenge_tuned+'/'+hand.total+'。'
+  }
+  $('missed').hidden=!agent.miss
+  $('missed').open=false
+  if(agent.miss){
+    $('miss-label').textContent='看一条未完成的任务 · '+agent.miss.pool
+    $('miss-start').textContent=agent.miss.start
+    $('miss-actions').textContent=agent.miss.actions.join(' → ')
+    $('miss-result').textContent=agent.miss.summary
+  }
+  $('example').replaceChildren(...agent.examples.map((example,i)=>el('option',pad(i+1)+'　'+example.label)))
+  showExample(example)
+  drawTraining(agent)
+}
+$('model').textContent=report.model+'　/　'+report.method
+$('size').textContent=fmt(report.trainable)+' 个可训练参数'
+for(const [i,agent] of agents.entries()){
+  const tab=el('button')
+  const name=el('span',null,'tab-name')
+  name.append(icon(agent.id),el('strong',agent.name))
+  const stat=el('span',null,'tab-stat')
+  stat.append(el('strong',agent.before),el('span','→','counter'),el('strong',agent.after),el('span','独立测试 · 共 '+agent.test+' 项','note'))
+  tab.append(name,stat)
+  tab.onclick=()=>navigate(agent.id,0)
+  $('agents').append(tab)
+}
+function navigate(id,index){
+  const group=agents.findIndex(a=>a.id===id)
+  if(group<0||!agents[group].examples[index])return
+  history.replaceState(null,'','#'+id+'/'+(index+1))
+  if(current===agents[group])showExample(index)
+  else pick(group,index)
+}
+function openAddress(){
+  const [key,num]=location.hash.slice(1).split('/')
+  const group=Math.max(0,agents.findIndex(a=>a.id===key))
+  const sample=Number(num)-1
+  pick(group,agents[group].examples[sample]?sample:0)
+}
+$('example').onchange=()=>navigate(current.id,$('example').selectedIndex)
+$('prev').onclick=()=>navigate(current.id,$('example').selectedIndex-1)
+$('next').onclick=()=>navigate(current.id,$('example').selectedIndex+1)
+window.addEventListener('hashchange',openAddress)
+$('scope').textContent='本机合成沙盒 · 独立测试共 '+fmt(agents.reduce((n,a)=>n+a.test,0))+
+  ' 项，独立编写的挑战任务共 '+fmt(agents.reduce((n,a)=>n+a.challenge.total,0))+
+  ' 项。按完整任务判定通过，两套题分开统计。结果只反映本次场景和执行规则。'
+openAddress()
+</script>
+</body>
+</html>
