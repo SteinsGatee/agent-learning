@@ -6,6 +6,8 @@
 
 ## 三个可以直接操作的开源改造
 
+可以从 [Akuya 知识库的 23 道项目实操](https://steinsgatee.github.io/akuya-knowledge/#agent-labs) 进入每个工具。也可以先试 [小模型选工具](https://steinsgatee.github.io/agent-learning/agent-dojo/clinic.html)，再回看同一道问题在四个模型上的实测结果。
+
 每个目录都包含独立源码、测试、实机截图、改造说明和上游许可。打开网页就能试，导入自己的资料前请先查看相应项目的数据保存说明。
 
 | 主题 | 来源 | 第一个实验 | 说明 |
