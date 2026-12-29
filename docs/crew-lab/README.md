@@ -6,6 +6,10 @@
 
 [![Crew Lab 工作流中三个并行角色分别提交数字、风险和行动建议。右侧列出了两份资料的订单数差异，等待人工签批。](preview.png)](https://steinsgatee.github.io/agent-learning/crew-lab/)
 
+## 从真实经营记录开始
+
+打开 [Shelf Pilot](https://steinsgatee.github.io/shelf-pilot/)，选一个时间窗口，点「导出简报 → Crew Lab 审校包」。在这里点「打开工作包」，三个角色将分别处理交易汇总、复核信号和跟进建议。文件只提供新任务的输入，流程从头运行并等待人工批准。可用 `node run.mjs 审校包.json` 在本机执行同一任务。
+
 ## 先看两份对不上的数字
 
 电商示例里，销售周报写了 **1,284 单**，仓配交接写了 **1,248 单**。点击右侧的 `D1 · L3` 和 `D2 · L1`，可以看到两份资料的原文和行号。

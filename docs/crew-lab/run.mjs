@@ -7,12 +7,13 @@ import { createRanker } from './local-ranker.mjs';
 const [source = 'shop', gguf] = process.argv.slice(2);
 let ranker;
 try {
-  const plan =
+  const input =
     source === 'shop'
       ? storefront()
       : source === 'game'
         ? playtest()
         : JSON.parse(await readFile(source, 'utf8'));
+  const plan = input.format === 'shelf-pilot/review-v1' ? input.plan : input;
   if (gguf) ranker = await createRanker(gguf);
   const room = new Newsroom(plan, { ranker });
   await room.start();

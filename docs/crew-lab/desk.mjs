@@ -597,7 +597,19 @@ $('bundle').onchange = async (e) => {
   await perform(async () => {
     if (file.size > 8 * 1024 * 1024) throw Error('工作包超过 8 MB。');
     const record = JSON.parse(await file.text());
-    if (record.format !== 'crew-lab/v1') throw Error('请选择 Crew Lab 导出的 JSON 工作包。');
+    if (record.format === 'shelf-pilot/review-v1') {
+      // Imported review material must pass through a new graph and a fresh human gate.
+      validate(record.plan);
+      plan = record.plan;
+      room = new Newsroom(plan, { onEvent: event });
+      expanded = false;
+      sampleName('经营复盘');
+      draw();
+      await room.start();
+      if (room.status === 'approval') notice('已核查 Shelf Pilot 的三份汇总材料。请检查引文后再签批。');
+      return;
+    }
+    if (record.format !== 'crew-lab/v1') throw Error('请选择 Crew Lab 工作包或 Shelf Pilot 审校包。');
     validate(record.plan);
     const { session, matches } = await replay(record, {
       onEvent: event,
