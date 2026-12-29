@@ -1,0 +1,4 @@
+-r ../agent-tuning/requirements.txt
+icalendar==7.3.3
+python-dateutil==4.0.0
+recurring-ical-events==3.10.3
