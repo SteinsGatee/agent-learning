@@ -208,16 +208,36 @@ export function parseDraft(raw, anchor, origin = null) {
     due, duration, priority, pin: deadline ? null : time.start, done: null, slot: null };
 }
 
+// Shelf Pilot exports a structured checklist. Only the leading date and final
+// priority tag are controls. Product codes such as 46000M and P1 are literal.
+function shelfTask(text, anchor, origin) {
+  const body = text.replace(/^\s*-\s*\[\s*\]\s*/, '').trim();
+  const date = body.match(/^(\d{4}-\d{2}-\d{2})(?:\s+|$)/);
+  if (date && !validDate(date[1])) throw Error('日期无效，请检查 ' + date[1]);
+  const label = body.slice(date?.[0].length ?? 0);
+  const tag = label.match(/\s+#(重要|可延后)$/);
+  const name = label.slice(0, tag?.index).replace(/\\([<>|*_\x60\[\]\\])/g, '$1').trim();
+  if (!name) throw Error('缺少复核事项名称');
+  // The editor counts UTF-16 units. Keep the full source at origin and avoid
+  // splitting a surrogate pair immediately before the ellipsis.
+  const title = name.length <= 200 ? name : name.slice(0,199).replace(/[\uD800-\uDBFF]$/, '').trimEnd() + '…';
+  return { type:'task', id:newId(), title, date:date?.[1] ?? anchor, origin,
+    priority:tag ? (tag[1] === '重要' ? 3 : 1) : 2, duration:30, due:'', pin:null, done:null, slot:null };
+}
+
 export function extract(sources, date) {
   const proposals = [];
   for (const doc of sources) {
     let fence = null;
-    for (const [i, text] of doc.text.split('\n').entries()) {
+    const lines = doc.text.split('\n');
+    const handoff = lines.find(line=>line.trim())?.trim() === '# Shelf Pilot · 经营复核';
+    for (const [i, text] of lines.entries()) {
       const marker = text.trimStart().match(/^(\x60{3,}|~{3,})/)?.[1];
       if (marker && (!fence || marker[0] === fence[0])) { fence = fence ? null : marker; continue; }
       if (fence || !/^\s*(?:[-*+]\s*\[\s*\]|(?:TODO|待办|任务)\s*[:：])/i.test(text)) continue;
       const origin = { source: doc.id, line: i + 1 };
-      try { proposals.push(parseDraft(text, date, origin)); }
+      const parse = handoff && /^\s*-\s*\[\s*\]/.test(text) ? shelfTask : parseDraft;
+      try { proposals.push(parse(text, date, origin)); }
       catch (error) {
         proposals.push({ ...parseDraft('请核对日期', date, origin), title: text.slice(0, 200), warning: error.message });
       }

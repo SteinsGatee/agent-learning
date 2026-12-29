@@ -112,6 +112,60 @@ test('review · confirming once prevents duplicates, deleting sources detaches a
   assert.doesNotThrow(() => validateWorkspace(deleted));
 });
 
+test('Shelf Pilot headings isolate SKU text from clocks, priorities and duration parsing', () => {
+  const note=decodeSource('handoff.md', [
+    '# Shelf Pilot · 经营复核','',
+    '- [ ] 2026-12-30 复核 46000M · POLYESTER FILLER PAD 45x45cm',
+    '  依据 · 2011-12-08 截至，7 天，全部市场。',
+    '  行动 · 核实单据与商品。',
+    '- [ ] 2026-12-30 复核 P1 · 今天 3点 30分钟 旗舰款 #可延后',
+    '- [ ] 2026-12-30 复核 85049H · P3 跨年款 #重要',
+    '- [ ] 复核 P0 · 明天截止 2小时',
+    '- [x] 已完成的复核',
+    '~~~','- [ ] 代码示例','~~~'
+  ].join('\r\n'));
+  const workspace={...blank(),sources:[note]};
+  const items=pending(workspace,day);
+  assert.equal(items.length,4);
+  assert.deepEqual(items.map(t=>t.priority),[2,1,3,2]);
+  assert.deepEqual(items.map(t=>t.date),['2026-12-30','2026-12-30','2026-12-30',day]);
+  assert.ok(items.every(t=>t.type==='task' && t.duration===30 && !t.due && t.pin===null));
+  assert.equal(items[0].title,'复核 46000M · POLYESTER FILLER PAD 45x45cm');
+  assert.equal(items[1].title,'复核 P1 · 今天 3点 30分钟 旗舰款');
+  assert.equal(items[2].title,'复核 85049H · P3 跨年款');
+  assert.equal(items[3].title,'复核 P0 · 明天截止 2小时');
+  const {next}=reviewBatch(workspace,items);
+  const done=toggleDone(next,items[0],planDay(next,'2026-12-30'));
+  assert.equal(pending(done,day).length,0);
+});
+
+test('Shelf Pilot unescapes only its Markdown punctuation and keeps an intact source for long names', () => {
+  const first='复核 A_B · [新款] <样本> | *特价* '+String.fromCharCode(96)+'货号'+String.fromCharCode(96)+' \\ 结束';
+  const escaped=first.replace(/[<>|*_\x60\[\]\\]/g,'\\$&');
+  const long='复核 '+ 'X'.repeat(21)+' · '+'商品'.repeat(85)+'特🟢长款保温杯';
+  const raw='# Shelf Pilot · 经营复核\n- [ ] 2026-12-30 '+escaped+'\n- [ ] 2026-12-30 '+long+' #重要';
+  const note=decodeSource('file.md',raw);
+  const workspace={...blank(),sources:[note]};
+  const items=pending(workspace,day);
+  assert.equal(items[0].title,first);
+  assert.ok(items[1].title.length<=200 && items[1].title.endsWith('…'));
+  assert.ok(items[1].title.isWellFormed());
+  assert.equal(items[1].priority,3);
+  const {next}=reviewBatch(workspace,items);
+  const {source,line}=next.tasks[1].origin;
+  assert.equal(next.sources.find(s=>s.id===source).text.split('\n')[line-1],'- [ ] 2026-12-30 '+long+' #重要');
+});
+
+test('only an exact Shelf Pilot document heading opts in; invalid handoff dates require review',()=>{
+  const ordinary='- [ ] 明天下午 2:00–3:30 方案会';
+  for(const header of ['# Shelf Pilot · 经营复核说明','# 普通笔记\n# Shelf Pilot · 经营复核']){
+    const [meeting]=extract([decodeSource('daymark-2026.md',header+'\n'+ordinary)],day);
+    assert.deepEqual([meeting.type,meeting.date,meeting.start,meeting.end],['meeting','2026-12-30',840,930]);
+  }
+  const note=decodeSource('handoff.md','\ufeff# Shelf Pilot · 经营复核\n- [ ] 2027-02-30 复核杯子');
+  assert.match(extract([note],day)[0].warning,/日期/);
+});
+
 test('Chinese dates, week qualifiers and dates without years stay anchored to the chosen day', () => {
   assert.equal(workDate('2027年1月6日 核对',day),'2027-01-06');
   assert.equal(workDate('1月5号 交付',day),'2027-01-05');
