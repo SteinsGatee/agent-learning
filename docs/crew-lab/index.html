@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f5f6fb">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'none'">
+  <meta name="description" content="基于 LangGraph.js 的本地资料编辑部。编排并行分析节点，核对来源，退回修订，人工签批后导出带脚注的简报。">
+  <title>Crew Lab · 多 Agent 协作台</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="workspace.js"></script>
+</head>
+<body>
+  <header>
+    <nav class="wrap line">
+      <div class="wordmark"><img src="mark.svg" alt="" width="38" height="38">Crew Lab <span>多 Agent 协作台</span></div>
+      <div class="group">
+        <button id="guideOpen" class="quiet" title="使用说明" aria-label="使用说明"><i data-i="help"></i><span>使用说明</span></button>
+        <button id="importBundle"><i data-i="folder"></i>打开<span>工作包</span></button>
+        <input id="bundle" type="file" accept=".json,application/json" hidden>
+        <button id="saveBundle"><i data-i="save"></i>保存<span>工作包</span></button>
+        <a class="code" aria-label="GitHub 源码" title="GitHub 源码" href="https://github.com/SteinsGatee/agent-learning/tree/main/docs/crew-lab"><i data-i="code"></i></a>
+      </div>
+    </nav>
+  </header>
+  <main class="wrap">
+    <noscript>启用 JavaScript 后即可在本地分析资料。</noscript>
+    <div id="notice" role="status" hidden></div>
+    <section class="headline line">
+      <div class="heading">
+        <div class="group meta">
+          <button id="samplesOpen" class="sample"><i data-i="switch"></i><span>电商示例</span><i data-i="chevron"></i></button>
+          <span class="local"><i data-i="shield"></i>本地工具策略 · 资料不上传</span>
+        </div>
+        <div class="group headingText">
+          <h1 id="topic">资料编辑部</h1>
+          <button id="rename" class="quiet" aria-label="修改研究主题" title="修改研究主题"><i data-i="edit"></i></button>
+        </div>
+      </div>
+      <div class="group starters">
+        <button id="sourcesOpen"><i data-i="files"></i><span>资料管理</span></button>
+        <label class="limit">并发<select id="concurrency" aria-label="最大并发数"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+        <button id="run" class="primary"><i data-i="play"></i><span>运行工作流</span></button>
+      </div>
+    </section>
+    <div class="desk">
+      <div class="left">
+        <section class="panel graphPanel">
+          <div class="line bar">
+            <h2><i data-i="graph"></i>工作流<span class="small" id="roleCount"></span></h2>
+            <div class="group">
+              <button class="compact quiet" id="structure"><i data-i="list"></i><span>列表</span></button>
+              <button class="compact" id="addAgent"><i data-i="add"></i>添加角色</button>
+            </div>
+          </div>
+          <div id="pane" tabindex="0" role="region" aria-label="编排画布">
+            <div id="graph" aria-label="流程图。点击节点可查看产物或修改配置。">
+              <svg aria-hidden="true" id="edges"></svg>
+              <div id="nodes"></div>
+            </div>
+            <div id="outline" hidden></div>
+          </div>
+          <div class="legend line">
+            <span class="group"><b class="status ok"></b>已完成<b class="status wait"></b>待审阅<b class="status idle"></b>待执行</span>
+            <span id="graphHint">点节点查看产物或编辑依赖</span>
+          </div>
+        </section>
+        <section class="panel monitor">
+          <div class="bar line">
+            <h2><i data-i="pulse"></i>运行记录<span id="elapsed" class="small"></span></h2>
+            <button id="trace" class="quiet compact" title="导出供 Trace Lens 阅读的 JSONL"><i data-i="down"></i>JSONL</button>
+          </div>
+          <div id="timeline"></div>
+          <button class="quiet more" id="allEvents" aria-expanded="false"></button>
+        </section>
+      </div>
+      <aside class="panel delivery" aria-labelledby="draftTitle">
+        <div class="line bar">
+          <h2 id="draftTitle"><i data-i="paper"></i><span>简报草稿</span></h2>
+          <span id="state" role="status" class="tag">载入中</span>
+        </div>
+        <div id="output"></div>
+        <div id="reviewActions" hidden>
+          <button id="reject"><i data-i="return"></i>退回修订</button>
+          <button id="approve" class="primary"><i data-i="check"></i>批准交付</button>
+        </div>
+        <div id="downloadActions" hidden>
+          <button id="copy"><i data-i="copy"></i>复制全文</button>
+          <button id="download" class="primary"><i data-i="down"></i>下载 Markdown</button>
+        </div>
+      </aside>
+    </div>
+    <footer class="line">
+      <span>本地工作流由 <a href="https://github.com/langchain-ai/langgraphjs/tree/bb9e12c706d215198d4d77c400da400bc737f8e7">LangGraph.js 1.8.2</a> 编排</span>
+      <a href="https://github.com/SteinsGatee/agent-learning/tree/main/docs/crew-lab#readme">实现与实验 <i data-i="open"></i></a>
+    </footer>
+  </main>
+
+  <dialog id="samples">
+    <div class="line dialogHead"><h2>选择工作流</h2><button data-close></button></div>
+    <p>切换会替换当前任务。要保留审稿进度，请先保存工作包。</p>
+    <button class="option" id="storefront"><i data-i="metrics"></i><span><strong>电商示例 · 上新复盘</strong>三路并行，对照两份有数字差异的教学资料。</span></button>
+    <button class="option" id="playtest"><i data-i="pad"></i><span><strong>游戏示例 · 试玩反馈</strong>先分析体验和设备测量，再交给测试负责人。</span></button>
+    <button class="option" id="blank"><i data-i="add"></i><span><strong>我的资料</strong>从一个主题检索角色开始，自行编排。</span></button>
+  </dialog>
+
+  <dialog id="sources" class="wide">
+    <div class="line dialogHead"><h2>研究主题与资料</h2><button data-close></button></div>
+    <label>研究主题<input id="titleInput" maxlength="180" required></label>
+    <div class="line filesHeader"><h3>原始资料</h3><div class="group">
+      <button id="appendText" class="compact"><i data-i="add"></i>粘贴文本</button>
+      <button id="appendFiles" class="compact"><i data-i="in"></i>读入文件</button>
+      <input hidden type="file" multiple id="files" accept=".txt,.md,.markdown,text/plain,text/markdown">
+    </div></div>
+    <div class="sourceEditor">
+      <div id="fileTabs"></div>
+      <div class="document">
+        <div class="line"><input id="docTitle" aria-label="资料名称" maxlength="180"><button id="deleteDoc" class="quiet" title="删除这份资料" aria-label="删除这份资料"><i data-i="trash"></i></button></div>
+        <textarea rows="10" id="bodyInput" placeholder="粘贴纯文本或 Markdown，建议每条事实独占一行。" aria-label="资料正文" spellcheck="false"></textarea>
+      </div>
+    </div>
+    <p id="size"></p><p role="alert" class="error"></p>
+    <div class="line end"><button data-close>取消</button><button id="saveSources" class="primary">保存并运行</button></div>
+  </dialog>
+
+  <dialog id="role">
+    <div class="line dialogHead"><h2 id="roleTitle">配置分析角色</h2><button data-close></button></div>
+    <div class="columns">
+      <label>角色名称<input id="agentName" maxlength="24" required></label>
+      <label>工具策略<select id="kind"></select></label>
+    </div>
+    <p id="strategyHint"></p>
+    <label>检索重点<input id="query" maxlength="200" placeholder="用空格区分多个关键词"></label>
+    <div class="columns">
+      <label>资料范围<select id="docSelect"></select></label>
+      <label>保留证据数<select id="limit"><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option></select></label>
+    </div>
+    <label>必含短语 <small>选填，仅保留包含该原文的片段</small><input id="required" maxlength="120" placeholder="留空即可按相关度检索"></label>
+    <fieldset id="depends"><legend>等待这些角色，并参考其证据</legend><div id="dependencies" class="group"></div></fieldset>
+    <section id="picks"></section>
+    <p role="alert" class="error"></p>
+    <div class="line end"><button id="deleteAgent" class="danger quiet">删除角色</button>
+      <div class="group"><button data-close>取消</button><button id="saveRole" class="primary">保存修改</button></div>
+    </div>
+  </dialog>
+
+  <dialog id="inspect">
+    <div class="line dialogHead"><h2 id="inspectTitle"></h2><button data-close></button></div>
+    <div id="inspection"></div>
+  </dialog>
+  <dialog id="source" class="wide">
+    <div class="line dialogHead"><h2 id="sourceName"></h2><button data-close></button></div>
+    <p id="refInfo"></p>
+    <div id="sourceLines" tabindex="0" aria-label="带行号的资料原文"></div>
+  </dialog>
+  <dialog id="request">
+    <div class="line dialogHead"><h2>退回修订</h2><button data-close></button></div>
+    <p>勾选要移除的摘录，或附上人工意见。修订后会重新核查，再等待你的批准。</p>
+    <div id="removals"></div>
+    <label>审阅意见 <small>会作为独立段落保留在简报中</small><textarea rows="3" id="note" maxlength="300"></textarea></label>
+    <p role="alert" class="error"></p>
+    <div class="line end"><button data-close>取消</button><button id="submitReturn" class="primary">提交修订</button></div>
+  </dialog>
+
+  <dialog id="guide">
+    <div class="line dialogHead"><h2>Crew Lab 使用说明</h2><button data-close></button></div>
+    <h3>从自己的资料开始</h3>
+    <p>左上角选择「我的资料」，粘贴文本或导入 Markdown。指定主题、角色和资料范围。点角色卡可以改工具，勾选其他分析员作为上游。来源和问题只在浏览器中处理。</p>
+    <h3>并行与依赖</h3>
+    <p>无依赖的分析员由 LangGraph.js 并行调度，每人使用独立工作线程。下游收到上游摘录后重新检索。没找到证据时，可以修改失败角色的条件并重试，复用成功角色的结果。</p>
+    <h3>审稿和签批</h3>
+    <p>点 D1 · L2 等引用查看原文。工具会隔离同名、同单位但数值不同的记录。它不能判断哪份资料为真，也无法识别所有语义冲突。验证后仍由你选择退回或批准。</p>
+    <h3>两种导出</h3>
+    <p>交付后可下载带脚注的 Markdown。工作包包含原始资料、角色配置、修订决定和草稿。打开工作包会重新跑一次，对照内容后再次等待签批。工作线程与当前页的状态会在刷新时清空。</p>
+    <p>当前版本使用确定性检索和文本抽取，无需模型或云端账号。示例资料均为教学用途编写。<a href="NOTICE.txt">第三方许可</a></p>
+  </dialog>
+</body>
+</html>

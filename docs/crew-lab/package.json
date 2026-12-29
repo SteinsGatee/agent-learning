@@ -1,0 +1,23 @@
+{
+  "name": "crew-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "A local, evidence-linked research desk built on LangGraph.js",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "node --test crew.test.mjs",
+    "bench": "node benchmark.mjs"
+  },
+  "dependencies": {
+    "@langchain/langgraph": "1.8.2",
+    "@langchain/core": "1.5.7",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}
