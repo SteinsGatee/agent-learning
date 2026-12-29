@@ -94,7 +94,7 @@ buttons = ''.join(f'<button type="button" data-category="{f}" aria-pressed="{str
 <main class="wrap"><section class="hero" aria-labelledby="title"><div class="hero-copy"><h1 id="title"><em>Agent</em><span>学习手册</span></h1><p>十个开源项目，三个动手实验。<br>在实验室排日程、做审校，或亲手调试 Agent。</p><div id="magnet"><a class="button" href="#catalog">浏览项目 <span aria-hidden="true">↓</span></a></div></div>
 <figure class="graph"><figcaption><span class="graph-title">PlanWeave</span><span>交互任务图</span></figcaption><svg class="terrain" viewBox="-12 0 545 258" aria-label="PlanWeave 示例的六项任务依赖图"><g class="surface" aria-hidden="true">{''.join(strips)}</g><g class="routes">{''.join(edges)}</g>{''.join(nodes)}</svg><div class="graph-foot"><span id="task-info" aria-live="polite">实现示例改动 · 可领取</span><a href="#planweave">查看项目</a></div></figure></section>
 <section id="labs" aria-labelledby="labs-title">
-<div class="lab-head"><h2 id="labs-title">开源改造实验室</h2><a href="https://steinsgatee.github.io/shelf-pilot/">用真实交易数据试试 Shelf Pilot <span aria-hidden="true">↗</span></a></div>
+<div class="lab-head"><h2 id="labs-title">开源改造实验室</h2><a href="https://steinsgatee.github.io/akuya-knowledge/#agent-labs">知识库 · 23 道实操 <span aria-hidden="true">↗</span></a><a href="https://steinsgatee.github.io/shelf-pilot/">真实交易 · Shelf Pilot <span aria-hidden="true">↗</span></a></div>
 <div class="lab-deck">
 <article id="daymark-agent" class="lab-project">
 <a class="lab-preview" href="daymark-agent/" aria-label="打开 Daymark"><img src="daymark-agent/preview.png" alt="Daymark 实际界面" loading="lazy"></a>
