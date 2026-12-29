@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#f9f7f0">
+<meta name="description" content="从工具循环、RAG、记忆到多任务协作。六个可运行、可复盘的本地智能体工程实验。">
+<title>Agent Dojo · 智能体实训场</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 54 52'%3E%3Cpath fill='%23174b45' d='m27 1 24 13v25L27 51 3 39V14Z'/%3E%3Cpath fill='%23f8975a' d='m27 5 19 10-19 10L8 15Z'/%3E%3Cpath fill='%23eff1d7' d='m8 20 16 8v16L8 36zm38 0v16l-16 8V28Z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./style.css">
+<script src="./app.mjs" type="module"></script>
+</head>
+<body>
+<a class="skip" href="#experiment">跳到实验台</a>
+<header><div class="row wrap">
+  <div class="brand"><span id="logo"></span>Agent Dojo <span class="subtitle">智能体实训场</span></div>
+  <nav>
+    <a class="navlink guide" href="https://steinsgatee.github.io/agent-learning/" data-icon="guide">学习手册</a>
+    <button id="review" class="quiet" data-icon="replay">复盘记录</button>
+    <button id="save" data-icon="export">导出课程</button>
+  </nav>
+</div></header>
+<div class="wrap layout">
+  <aside aria-label="课程导航">
+    <div class="row head"><b>实验目录</b><span id="progress">0 / 6</span></div>
+    <div id="meter" role="progressbar" aria-label="已通过课程数" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0"></div>
+    <div id="lessons"></div>
+    <div class="resource">
+      <span>课程来源</span>
+      <a href="https://github.com/shareAI-lab/learn-claude-code" class="source-title">learn-claude-code ↗</a>
+      <p>改编自 shareAI Lab 的开源教程。使用本地模拟数据与可编辑策略。</p>
+    </div>
+    <div id="storage-note">进度保存在本机</div>
+  </aside>
+  <main id="experiment" tabindex="-1">
+    <noscript>请启用 JavaScript 运行实验。</noscript>
+    <div class="row title-row"><div id="breadcrumb"></div><div class="row tools">
+      <button class="quiet" id="materials" data-icon="guide">实验材料</button>
+      <button id="compare" data-icon="compare">对照参考</button>
+    </div></div>
+    <h1 id="title"></h1>
+    <p id="brief"></p>
+    <div id="board" aria-label="执行示意图">
+      <div class="board-top row"><span id="origin"></span><span id="stage-label"></span></div>
+      <div id="diagram"></div>
+    </div>
+    <div class="desk">
+      <section id="edit" class="paper">
+        <div class="row section-header"><h2>策略设置</h2><div class="row">
+          <button id="mistake" class="text">故障示例</button>
+          <button id="reset" class="text" data-icon="reset">重置</button>
+        </div></div>
+        <div id="settings"></div>
+        <p id="error" role="alert" hidden></p>
+        <div class="row act">
+          <button id="hint" data-icon="bolt">提示</button>
+          <button id="run" class="primary" data-icon="play">运行实验 <kbd>⌘ ↵</kbd></button>
+        </div>
+        <p id="hint-text" class="hint" hidden></p>
+      </section>
+      <section class="paper" id="observe">
+        <div class="row section-header"><h2>执行轨迹</h2><button class="text" id="trace" data-icon="export">JSONL</button></div>
+        <div class="row metrics" id="metrics"></div>
+        <div id="trace-list"></div>
+        <div class="row stepbar"><span id="time"></span><div class="row">
+          <button class="mini" id="prev" data-icon="previous" aria-label="上一步"></button>
+          <button class="text" id="detail">查看回包</button>
+          <button class="mini" id="next" data-icon="arrow" aria-label="下一步"></button>
+        </div></div>
+      </section>
+    </div>
+    <section class="result" id="result" aria-live="polite">
+      <div class="row"><div><h2 id="verdict"></h2><p id="summary"></p></div>
+        <button id="advance" class="primary" hidden>下一关 →</button>
+      </div>
+      <div id="approval" hidden></div>
+      <div class="checks" id="checks"></div>
+    </section>
+    <section class="paper insights">
+      <div class="row section-header"><h2>验收依据</h2><a href="https://steinsgatee.github.io/trace-lens/" class="out">在 Trace Lens 分析 ↗</a></div>
+      <p id="mission"></p>
+      <div id="evidence"></div>
+      <details id="bench">
+        <summary>运行扩展对照</summary>
+        <div id="bench-data"></div>
+      </details>
+      <details id="principle"><summary>实验原理与上游实现</summary>
+        <p id="notes"></p><p id="map-text"></p><a id="chapter" class="out"></a>
+      </details>
+    </section>
+    <div class="bottom row">
+      <a href="https://steinsgatee.github.io/agent-learning/">Agent 学习手册 ↗</a>
+      <a href="https://github.com/SteinsGatee/agent-learning/tree/main/docs/agent-dojo">源代码 ↗</a>
+      <a href="./THIRD_PARTY_NOTICES.txt">MIT 署名</a>
+    </div>
+  </main>
+</div>
+<dialog id="modal" aria-labelledby="modal-title">
+  <div class="row modal-top"><h2 id="modal-title"></h2><button id="close" class="mini" data-icon="close" aria-label="关闭"></button></div>
+  <div id="body"></div>
+</dialog>
+<input type="file" id="file" hidden accept=".json,application/json">
+</body>
+</html>
