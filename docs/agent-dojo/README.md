@@ -1,6 +1,6 @@
 # Agent Dojo · 智能体实训场
 
-**[打开六个实验](https://steinsgatee.github.io/agent-learning/agent-dojo/)**　·　[Agent 学习手册](https://steinsgatee.github.io/agent-learning/)　·　[Trace Lens 时间线](https://steinsgatee.github.io/trace-lens/)
+**[打开六个实验](https://steinsgatee.github.io/agent-learning/agent-dojo/)**　·　**[小模型实测](https://steinsgatee.github.io/agent-learning/agent-dojo/clinic.html)**　·　[Agent 学习手册](https://steinsgatee.github.io/agent-learning/)　·　[Trace Lens 时间线](https://steinsgatee.github.io/trace-lens/)
 
 仓库里有 32 件商品，为什么只能卖 23 件？在第一个实验里，你要找出工具已经返回、助手却没有使用的那一列。改一行参数，运行同一份策略，再看它换了商品编号和库存之后还能不能答对。
 
@@ -16,6 +16,29 @@
 4. 在「验收依据」展开完整消息往返，按 `tool_use_id` 对照每次调用和回包。
 
 **运行实验**支持 Ctrl + Enter 或 ⌘ + Enter。选中轨迹后用上下键换步骤。每关都可以查看实验材料、载入参考参数、制造故障，再从复盘记录恢复之前的策略。
+
+## 选工具练习 · 小模型实测
+
+[先答一道经营问题](https://steinsgatee.github.io/agent-learning/agent-dojo/clinic.html)。这是独立于六关的练习，回放 [Shelf Pilot](https://steinsgatee.github.io/shelf-pilot/) 的本机实测记录。浏览器不下载或运行模型。
+
+1. 从十个工具里选一个。也可以先猜四个模型能选对几个。键盘用 1 至 9 和 0 选工具，回车提交。
+2. 揭晓后比较自己的选择、四个 GGUF 模型的原始结果、单题耗时和修复前后的规则。两版规则都不调用模型。
+3. 用题号切题，或筛选「模型分歧」「模型全错」「规则改对」「初次错题」。重做不会覆盖首次成绩，记录只留在当前页，刷新后清空。
+
+「命中」只检查工具名称是否与标注一致。即使选对工具，日期、商品、计算和最终回答仍可能有误。题目用于开发与回归，结果不代表未见问题上的泛化表现。延时受本机设备和实测环境影响。
+
+| 本地 GGUF | 量化 | 命中 | 单题延时中位数 |
+| --- | --- | ---: | ---: |
+| Qwen3 0.6B | Q8_0 | 23 / 32 | 489 ms |
+| Qwen2.5 1.5B | Q4_K_M | 25 / 32 | 616.5 ms |
+| Granite 3.3 2B | Q4_K_M | 27 / 32 | 2,047 ms |
+| SmolLM2 360M | Q8_0 | 3 / 32 | 681 ms |
+
+四个模型各运行 32 题，共 128 次工具选择，页面展示业务规则干预前的原始结果。第 15 题和第 31 题四个模型都没有命中。揭晓页中的读题提示由课程编写者提供。
+
+另用 Shelf Pilot 的默认公开账本，分别运行 [修复前的 interpretOps（c61b03c）](https://github.com/SteinsGatee/shelf-pilot/blob/c61b03c/ops-language.mjs) 和 [修复后的 interpretOps](https://github.com/SteinsGatee/shelf-pilot/blob/main/ops-language.mjs)。不传对话上下文，不指定日期与市场，缺字段及不支持的意图归入「需要补充」。同一批开发题命中数从 25 / 32 变为 32 / 32。
+
+[查看原始记录](route-data.mjs) · [查看 Shelf Pilot 实测脚本](https://github.com/SteinsGatee/shelf-pilot/blob/main/model-bench.mjs) · 运行 `node --test clinic.test.mjs` 核对题集和汇总。
 
 ## 学习路线
 

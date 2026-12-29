@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="theme-color" content="#f9f7f0">
+<title>小模型实测 · Agent Dojo</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 54 52'%3E%3Cpath fill='%23174b45' d='m27 1 24 13v25L27 51 3 39V14Z'/%3E%3Cpath fill='%23f8975a' d='m27 5 19 10-19 10L8 15Z'/%3E%3Cpath fill='%23eff1d7' d='m8 20 16 8v16L8 36zm38 0v16l-16 8V28Z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./clinic.css">
+<script type="module" src="./clinic.mjs"></script>
+</head>
+<body class="clinic">
+<a href="#challenge" class="skip">跳至当前题目</a>
+<header><div class="wrap row">
+  <a class="brand" href="./"><span id="logo"></span>Agent Dojo <span class="subtitle">小模型实测</span></a>
+  <nav><a class="navlink" href="./">← 六关实训</a><a class="navlink" href="https://steinsgatee.github.io/shelf-pilot/">Shelf Pilot ↗</a></nav>
+</div></header>
+<main class="wrap">
+  <noscript>请启用 JavaScript 来练习和查看实测记录。</noscript>
+  <div class="headline row">
+    <div><div class="eyebrow">ROUTING LAB　/　小模型实测</div>
+      <h1>这道经营问题，该用哪个工具？</h1>
+      <p>先自己判断，再揭晓四个本地模型和两版规则的选择。这里只回放记录，浏览器不运行模型。</p>
+    </div>
+    <div class="score"><div>我的首次命中 <b id="personal"></b></div><progress id="progress-bar" value="0" max="32" aria-label="已答题数"></progress><span id="completion"></span></div>
+  </div>
+  <div class="bench-layout">
+    <div class="practice">
+      <section id="challenge" tabindex="-1" aria-labelledby="question">
+        <div id="mascot" aria-hidden="true"></div>
+        <div><div id="serial"></div><h2 id="question"></h2></div>
+      </section>
+      <section class="paper pick-panel" id="blind">
+        <form id="answer">
+          <fieldset><legend>你会调用哪个工具？</legend><div id="options"></div></fieldset>
+          <div class="guess row">
+            <label for="guess">顺便猜猜，四个模型能答对几个？</label>
+            <select id="guess"><option value="">先不猜</option><option value="0">0 个</option><option value="1">1 个</option><option value="2">2 个</option><option value="3">3 个</option><option value="4">4 个</option></select>
+          </div>
+          <div class="row controls"><span class="hotkeys">数字键选工具 · 回车提交</span>
+            <button class="primary" id="submit" disabled>提交并揭晓 →</button></div>
+        </form>
+      </section>
+      <section class="paper" id="revealed" hidden>
+        <div id="feedback" tabindex="-1" role="status"></div>
+        <div id="outcomes"></div>
+        <div class="row actions"><button id="retry">重做这题</button><button class="primary" id="next">继续练习 →</button></div>
+      </section>
+    </div>
+    <div class="rail">
+      <section class="paper">
+        <div class="row"><h2>选题</h2><label><select id="filter" aria-label="筛选题目"></select></label></div>
+        <div id="numbers" aria-label="题号"></div>
+        <p class="legend"><i></i>首次命中 <i></i>首次选错 <span>· 只记本页</span></p>
+      </section>
+      <section class="paper">
+        <h2>全题实测</h2><p class="minor">命中题数与单题延时中位数</p>
+        <div id="totals"></div>
+        <p class="minor">两版规则均不使用模型。延时只反映本次实测环境。</p>
+      </section>
+    </div>
+  </div>
+  <section class="footnote">
+    <b>如何读这些结果</b>
+    <p>命中只说明选中了标注工具。日期、市场、参数和最终金额还需要分别核对。这组题用于开发与回归，不能用来估计新问题上的准确率。</p>
+    <a href="https://github.com/SteinsGatee/shelf-pilot/blob/main/model-bench.mjs">查看实测脚本 ↗</a>
+    <a href="./route-data.mjs">查看本次记录 ↗</a>
+  </section>
+</main>
+</body>
+</html>
