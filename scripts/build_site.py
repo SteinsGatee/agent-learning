@@ -89,9 +89,28 @@ for key,name,cat,kind,desc,usage,state,result,source in projects:
     rows.append(f'''<div class="project-row"><details class="item" id="{key}" data-category="{cat}" data-browser="{str(key in direct).lower()}"><summary><span class="project-icon">{icon}</span><div class="name"><h3>{escape(name)}</h3><span class="type">{cat} · {kind}</span></div><span class="desc">{desc}</span><span class="toggle" aria-hidden="true"></span></summary><div class="inner"><h4>可以怎么用</h4><p>{usage}</p><h4>实测结果 <small>{state}</small></h4><p>{result}</p>{media}<div class="links">{actions}</div></div></details><div class="row-actions"><a class="read-link" href="{guide}" aria-label="{name} 完整 README">完整 README</a><a class="cloud-run" href="{launch}" aria-label="{name} {label}">{label} <span aria-hidden="true">↗</span></a></div></div>''')
 buttons = ''.join(f'<button type="button" data-category="{f}" aria-pressed="{str(i==0).lower()}">{f}</button>' for i,f in enumerate(filters))
 (DOCS / "index.html").write_text(f'''<!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#243eb5"><meta name="description" content="十个 Agent 开源项目的中文学习手册，收录用途、运行入口和实测结果。"><title>Agent 学习手册 · Agent Learning</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="assets/motion/home.css"><script defer src="app.js"></script><script type="module" src="assets/motion/home.js"></script></head>
-<body><a class="skip" href="#catalog">跳到项目目录</a><header class="wrap"><a class="brand" href="./"><i class="mark" aria-hidden="true"><b></b><b></b><b></b></i>Agent Learning</a><nav aria-label="主导航"><a href="#web">网页直开</a><a href="{REPO}">GitHub <span aria-hidden="true">↗</span></a></nav></header>
-<main class="wrap"><section class="hero" aria-labelledby="title"><div class="hero-copy"><h1 id="title"><em>Agent</em><span>学习手册</span></h1><p>十个开源项目，一本实验笔记。<br>选「网页直开」立即动手，或展开项目读完整介绍。</p><div id="magnet"><a class="button" href="#catalog">浏览项目 <span aria-hidden="true">↓</span></a></div></div>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#243eb5"><meta name="description" content="十个 Agent 开源项目的中文学习手册，配有个人助理、多智能体协作和六关实训场。"><title>Agent 学习手册 · Agent Learning</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="assets/motion/home.css"><script defer src="app.js"></script><script type="module" src="assets/motion/home.js"></script></head>
+<body><a class="skip" href="#catalog">跳到项目目录</a><header class="wrap"><a class="brand" href="./"><i class="mark" aria-hidden="true"><b></b><b></b><b></b></i>Agent Learning</a><nav aria-label="主导航"><a href="#labs">实验室</a><a href="#web">网页直开</a><a href="{REPO}">GitHub <span aria-hidden="true">↗</span></a></nav></header>
+<main class="wrap"><section class="hero" aria-labelledby="title"><div class="hero-copy"><h1 id="title"><em>Agent</em><span>学习手册</span></h1><p>十个开源项目，三个动手实验。<br>在实验室排日程、做审校，或亲手调试 Agent。</p><div id="magnet"><a class="button" href="#catalog">浏览项目 <span aria-hidden="true">↓</span></a></div></div>
 <figure class="graph"><figcaption><span class="graph-title">PlanWeave</span><span>交互任务图</span></figcaption><svg class="terrain" viewBox="-12 0 545 258" aria-label="PlanWeave 示例的六项任务依赖图"><g class="surface" aria-hidden="true">{''.join(strips)}</g><g class="routes">{''.join(edges)}</g>{''.join(nodes)}</svg><div class="graph-foot"><span id="task-info" aria-live="polite">实现示例改动 · 可领取</span><a href="#planweave">查看项目</a></div></figure></section>
+<section id="labs" aria-labelledby="labs-title">
+<div class="lab-head"><h2 id="labs-title">开源改造实验室</h2><a href="https://steinsgatee.github.io/shelf-pilot/">用真实交易数据试试 Shelf Pilot <span aria-hidden="true">↗</span></a></div>
+<div class="lab-deck">
+<article id="daymark-agent" class="lab-project">
+<a class="lab-preview" href="daymark-agent/" aria-label="打开 Daymark"><img src="daymark-agent/preview.png" alt="Daymark 实际界面" loading="lazy"></a>
+<div class="lab-body"><div class="lab-meta"><span>01 / 个人助理</span><span>nanobot</span></div>
+<h3><a href="daymark-agent/">Daymark <span aria-hidden="true">↗</span></a></h3>
+<p>从笔记里找原句，把会前待办排进真实的日历空档。</p><a class="lab-notes" href="https://github.com/SteinsGatee/agent-learning/tree/main/docs/daymark-agent#readme">源码与改造记录 <span aria-hidden="true">→</span></a></div></article>
+<article id="crew-lab" class="lab-project">
+<a class="lab-preview" href="crew-lab/" aria-label="打开 Crew Lab"><img src="crew-lab/preview.png" alt="Crew Lab 实际界面" loading="lazy"></a>
+<div class="lab-body"><div class="lab-meta"><span>02 / 多 Agent 协作</span><span>LangGraph.js</span></div>
+<h3><a href="crew-lab/">Crew Lab <span aria-hidden="true">↗</span></a></h3>
+<p>两份周报写了不同的单量。让分析员并行找证据，交给你签批。</p><a class="lab-notes" href="https://github.com/SteinsGatee/agent-learning/tree/main/docs/crew-lab#readme">源码与改造记录 <span aria-hidden="true">→</span></a></div></article>
+<article id="agent-dojo" class="lab-project">
+<a class="lab-preview" href="agent-dojo/" aria-label="打开 Agent Dojo"><img src="agent-dojo/preview.png" alt="Agent Dojo 实际界面" loading="lazy"></a>
+<div class="lab-body"><div class="lab-meta"><span>03 / 动手学 Agent</span><span>learn-claude-code</span></div>
+<h3><a href="agent-dojo/">Agent Dojo <span aria-hidden="true">↗</span></a></h3>
+<p>亲手改工具调用、记忆和审批策略，在六个实验里验证结果。</p><a class="lab-notes" href="https://github.com/SteinsGatee/agent-learning/tree/main/docs/agent-dojo#readme">源码与改造记录 <span aria-hidden="true">→</span></a></div></article>
+</div></section>
 <section id="catalog"><div class="catalog-head"><div class="heading"><h2>项目目录</h2><span class="counter" aria-live="polite">10</span></div><div class="tools" aria-label="按用途筛选">{buttons}</div></div>{''.join(rows)}</section></main><footer class="wrap"><span>Agent Learning</span><a href="data/cloud-check.json">2026.12.02 · 云端试跑记录 ↗</a></footer></body></html>
 ''')
