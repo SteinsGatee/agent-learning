@@ -4,6 +4,18 @@
 
 按用途浏览十个项目，展开名称就能看到一个使用场景和实测结果。页首的 PlanWeave 任务图可以点选，各节点及依赖来自 CLI 的真实输出。每个项目旁的「完整 README」打开对应源码版本的上游全文，有中文时优先中文。「网页直开」提供 DSH Workflow Canvas 原版画布编辑、PlanWeave 示例依赖练习、HTML 学习卡的编辑与下载。这三项直接在浏览器运行。「本机运行」给出其余项目的原版启动方式。
 
+## 三个可以直接操作的开源改造
+
+每个目录都包含独立源码、测试、实机截图、改造说明和上游许可。打开网页就能试，导入自己的资料前请先查看相应项目的数据保存说明。
+
+| 主题 | 来源 | 第一个实验 | 说明 |
+| --- | --- | --- | --- |
+| [Daymark](https://steinsgatee.github.io/agent-learning/daymark-agent/) · 个人助理 | nanobot | 导入纪要，核对出处，保留固定会议后重新排程。 | [源码与对照](docs/daymark-agent/) |
+| [Crew Lab](https://steinsgatee.github.io/agent-learning/crew-lab/) · 多 Agent 协作 | LangGraph.js | 启动并行审校，点击 D1、D2 的原文，处理 1,284 与 1,248 的冲突。 | [源码与对照](docs/crew-lab/) |
+| [Agent Dojo](https://steinsgatee.github.io/agent-learning/agent-dojo/) · 动手学 Agent | learn-claude-code | 在第一关把库存字段换成可售量，再用新样例检验。 | [源码与对照](docs/agent-dojo/) |
+
+还可以从 [Shelf Pilot](https://steinsgatee.github.io/shelf-pilot/) 的待办页导出未完成事项，交给 Daymark 排程。把经营简报和另一份不同来源的记录导入 Crew Lab，检查冲突后再决定如何交付。
+
 ## 可选的云工作区
 
 仓库所有者可以直接[进入已部署的私有启动台](https://agent-learning-4j74gjxpgx5p37qvv-8310.app.github.dev/)，或[恢复同一台云电脑](https://agent-learning-4j74gjxpgx5p37qvv.github.dev/)。以下为其他账号创建自己的实例时的步骤。
