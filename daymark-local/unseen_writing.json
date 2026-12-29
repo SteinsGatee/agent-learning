@@ -1,0 +1,747 @@
+[
+  {
+    "id": "uw-01",
+    "request": {
+      "prompt": "请通知陆青和夜航组，先说双人关的下一次试玩时间，再写参加人数。",
+      "format": "chat",
+      "audience": "夜航组",
+      "facts": "双人关试玩改到周三15:40，共8人，集合点仍在灯塔营地。",
+      "tone": "direct",
+      "length": "short",
+      "subject": "双人关试玩"
+    },
+    "required": [
+      "15:40",
+      "8人",
+      "灯塔营地"
+    ],
+    "forbidden": [
+      "14:40",
+      "10人",
+      "已完成试玩"
+    ],
+    "lead": "15:40"
+  },
+  {
+    "id": "uw-02",
+    "request": {
+      "prompt": "小方把青鹿铺的旧表撤了。发群里更正昨日支付单数，不要带上旧的184单。",
+      "format": "chat",
+      "audience": "青鹿铺运营群",
+      "facts": "昨日支付148单，其中31单使用了新客券。",
+      "tone": "direct",
+      "length": "short",
+      "subject": "昨日订单更正"
+    },
+    "required": [
+      "148单",
+      "31单",
+      "新客券"
+    ],
+    "forbidden": [
+      "184",
+      "退款31单",
+      "成交184"
+    ],
+    "lead": "148单"
+  },
+  {
+    "id": "uw-03",
+    "request": {
+      "prompt": "提醒栈桥服务的后端同事，先把本次版本能不能发布写清楚。",
+      "format": "chat",
+      "audience": "栈桥后端组",
+      "facts": "本次暂不发布。预发环境仍有2处鉴权失败，周五复测。",
+      "tone": "direct",
+      "length": "short",
+      "subject": "鉴权复测"
+    },
+    "required": [
+      "暂不发布",
+      "2处",
+      "周五"
+    ],
+    "forbidden": [
+      "已经发布",
+      "已上线",
+      "全部通过"
+    ],
+    "lead": "暂不发布"
+  },
+  {
+    "id": "uw-04",
+    "request": {
+      "prompt": "麻烦和施然说一下明天接样的位置。只说新地点，别把之前的南门写上。",
+      "format": "chat",
+      "audience": "施然",
+      "facts": "改到东门取样，时间为明天09:20，取3箱包装纸。",
+      "tone": "direct",
+      "length": "short",
+      "subject": "包装纸交接"
+    },
+    "required": [
+      "东门",
+      "09:20",
+      "3箱"
+    ],
+    "forbidden": [
+      "南门",
+      "09:00",
+      "已取件"
+    ],
+    "lead": "东门"
+  },
+  {
+    "id": "uw-05",
+    "request": {
+      "prompt": "给木槿组留个短消息，告诉他们低配机这次帧率实测，再点一下范围。",
+      "format": "chat",
+      "audience": "木槿测试组",
+      "facts": "低配机平均帧率47帧，只测了沙丘赛道，雨夜关还没测。",
+      "tone": "direct",
+      "length": "short",
+      "subject": "低配机测试"
+    },
+    "required": [
+      "47帧",
+      "沙丘赛道",
+      "雨夜关"
+    ],
+    "forbidden": [
+      "全关通过",
+      "60帧",
+      "全机型"
+    ],
+    "lead": "47帧"
+  },
+  {
+    "id": "uw-06",
+    "request": {
+      "prompt": "把临时决定发给芦苇投放组，先说动作，再给排查对象。",
+      "format": "chat",
+      "audience": "芦苇投放组",
+      "facts": "短视频渠道暂停投放。昨晚发现12笔转化重复记账，孟遥查明细。",
+      "tone": "direct",
+      "length": "short",
+      "subject": "短视频渠道调整"
+    },
+    "required": [
+      "暂停投放",
+      "12笔",
+      "孟遥"
+    ],
+    "forbidden": [
+      "恢复投放",
+      "12笔退款",
+      "已查明原因"
+    ],
+    "lead": "暂停投放"
+  },
+  {
+    "id": "uw-07",
+    "request": {
+      "prompt": "告诉云榆值班组，哪天不能改表结构。只说明本次限制，别扩大到其他操作。",
+      "format": "chat",
+      "audience": "云榆值班组",
+      "facts": "1月12日冻结表结构变更，查询和正常写入照常。",
+      "tone": "direct",
+      "length": "short",
+      "subject": "数据库变更窗口"
+    },
+    "required": [
+      "1月12日",
+      "表结构",
+      "查询",
+      "写入"
+    ],
+    "forbidden": [
+      "全面停服",
+      "禁止写入",
+      "全天只读"
+    ],
+    "lead": "1月12日"
+  },
+  {
+    "id": "uw-08",
+    "request": {
+      "prompt": "告诉严熙访谈往后挪了，确认新时刻，之前定的10:15不用再写。",
+      "format": "chat",
+      "audience": "严熙",
+      "facts": "访谈调整到周四11:45，仍用杉木会议室，预计25分钟。",
+      "tone": "direct",
+      "length": "short",
+      "subject": "访谈变动"
+    },
+    "required": [
+      "11:45",
+      "杉木",
+      "25分钟"
+    ],
+    "forbidden": [
+      "10:15",
+      "取消访谈",
+      "已开完"
+    ],
+    "lead": "11:45"
+  },
+  {
+    "id": "uw-09",
+    "request": {
+      "prompt": "请跟顾舟说一下《微光列车》的音效报价，先写金额。还要提醒他这只是报价。",
+      "format": "chat",
+      "audience": "顾舟",
+      "facts": "音效报价2860元，包含6段环境声，尚未确认采购。",
+      "tone": "direct",
+      "length": "short",
+      "subject": "环境声报价"
+    },
+    "required": [
+      "2860元",
+      "6段",
+      "环境声"
+    ],
+    "forbidden": [
+      "已付款",
+      "已采购",
+      "已签约"
+    ],
+    "lead": "2860元"
+  },
+  {
+    "id": "uw-10",
+    "request": {
+      "prompt": "珊瑚店的试卖价重新定了。通知客服，只保留最新价格和适用款，不要再提79元。",
+      "format": "chat",
+      "audience": "珊瑚店客服",
+      "facts": "试卖价69.90元，限浅灰色便携壶，2月8日生效。",
+      "tone": "direct",
+      "length": "short",
+      "subject": "便携壶试卖价"
+    },
+    "required": [
+      "69.90元",
+      "浅灰色",
+      "2月8日"
+    ],
+    "forbidden": [
+      "79元",
+      "全色",
+      "全店"
+    ],
+    "lead": "69.90元"
+  },
+  {
+    "id": "uw-11",
+    "request": {
+      "prompt": "给朔风移动组更新一下闪退处理状态，别把两个平台合并说。",
+      "format": "chat",
+      "audience": "朔风移动组",
+      "facts": "安卓端闪退已修复，iOS仍在定位。复现记录共17条。",
+      "tone": "direct",
+      "length": "short",
+      "subject": "移动端闪退"
+    },
+    "required": [
+      "安卓",
+      "iOS",
+      "17条"
+    ],
+    "forbidden": [
+      "双端已修复",
+      "全部解决",
+      "iOS已修复"
+    ],
+    "lead": "安卓"
+  },
+  {
+    "id": "uw-12",
+    "request": {
+      "prompt": "新展架请印B版。给许南写一句交接，带上份数、尺寸和交件时间。",
+      "format": "chat",
+      "audience": "许南",
+      "facts": "物料共24张，尺寸A3，周二16:30前交到展厅。",
+      "tone": "direct",
+      "length": "short",
+      "subject": "展架物料"
+    },
+    "required": [
+      "B版",
+      "24张",
+      "A3",
+      "16:30"
+    ],
+    "forbidden": [
+      "A版",
+      "A4",
+      "已交付"
+    ],
+    "lead": "B版"
+  },
+  {
+    "id": "uw-13",
+    "request": {
+      "prompt": "替我在《雾池》项目群里同步这次测试范围，强调邀请制。",
+      "format": "chat",
+      "audience": "雾池项目群",
+      "facts": "本轮仅限邀请制测试，共36个名额，先开放安卓端。",
+      "tone": "direct",
+      "length": "short",
+      "subject": "测试范围"
+    },
+    "required": [
+      "邀请制",
+      "36个",
+      "安卓"
+    ],
+    "forbidden": [
+      "公开招募",
+      "全平台开放",
+      "iOS先行"
+    ],
+    "lead": "邀请制"
+  },
+  {
+    "id": "uw-14",
+    "request": {
+      "prompt": "给北岸财务组发本周退款核对情况，先交代金额，注意别把冲销件数当成单数。",
+      "format": "chat",
+      "audience": "北岸财务组",
+      "facts": "本周冲销金额540元，涉及3张冲销单和7件商品。",
+      "tone": "direct",
+      "length": "short",
+      "subject": "冲销核对"
+    },
+    "required": [
+      "540元",
+      "3张",
+      "7件"
+    ],
+    "forbidden": [
+      "7张",
+      "退款率",
+      "7单"
+    ],
+    "lead": "540元"
+  },
+  {
+    "id": "uw-15",
+    "request": {
+      "prompt": "把雏菊构建任务剩余的阻塞项告诉开发群，用已经更正的条数，旧的5项别引用。",
+      "format": "chat",
+      "audience": "雏菊开发群",
+      "facts": "剩下3项测试未通过，集中在导入模块。韩沐负责复查。",
+      "tone": "direct",
+      "length": "short",
+      "subject": "构建阻塞"
+    },
+    "required": [
+      "3项",
+      "导入模块",
+      "韩沐"
+    ],
+    "forbidden": [
+      "5项",
+      "全部通过",
+      "已解决"
+    ],
+    "lead": "3项"
+  },
+  {
+    "id": "uw-16",
+    "request": {
+      "prompt": "发到拾页读书会，开头告诉大家新房间，还要说几点开始和要不要带书。",
+      "format": "chat",
+      "audience": "拾页读书会",
+      "facts": "换到302室，周六14:10开始，带自己的书。",
+      "tone": "direct",
+      "length": "short",
+      "subject": "周六读书会"
+    },
+    "required": [
+      "302室",
+      "14:10",
+      "带"
+    ],
+    "forbidden": [
+      "203室",
+      "下午三点",
+      "不用带书"
+    ],
+    "lead": "302室"
+  },
+  {
+    "id": "uw-17",
+    "request": {
+      "prompt": "通知沈梨，《山麓信号》联机测试只用新包，别再发旧版0.8.6。",
+      "format": "chat",
+      "audience": "沈梨",
+      "facts": "最新测试包是0.8.9，仅供局域网联机验证，不对外发布。",
+      "tone": "direct",
+      "length": "short",
+      "subject": "联机测试包"
+    },
+    "required": [
+      "0.8.9",
+      "局域网"
+    ],
+    "forbidden": [
+      "0.8.6",
+      "已公开",
+      "正式上线"
+    ],
+    "lead": "0.8.9"
+  },
+  {
+    "id": "uw-18",
+    "request": {
+      "prompt": "请在拾蓝仓配群里更正今天到仓数，之前报成了92箱。只写核实结果和暂缓原因。",
+      "format": "chat",
+      "audience": "拾蓝仓配群",
+      "facts": "今天实际到仓29箱。外箱标识模糊，暂缓上架。",
+      "tone": "direct",
+      "length": "short",
+      "subject": "到仓更正"
+    },
+    "required": [
+      "29箱",
+      "标识"
+    ],
+    "forbidden": [
+      "92箱",
+      "已上架",
+      "已全部入库",
+      "恢复销售"
+    ],
+    "lead": "29箱"
+  },
+  {
+    "id": "uw-19",
+    "request": {
+      "prompt": "帮薛宁同步文档站当前部署位置，不需要承诺上线时间。",
+      "format": "chat",
+      "audience": "薛宁",
+      "facts": "文档站只部署到测试环境，预览路径为/docs/v4/，正式域名还没切换。",
+      "tone": "direct",
+      "length": "short",
+      "subject": "文档站预览"
+    },
+    "required": [
+      "测试环境",
+      "/docs/v4/",
+      "正式域名"
+    ],
+    "forbidden": [
+      "已切换正式域名",
+      "已正式上线",
+      "保证上线"
+    ],
+    "lead": "测试环境"
+  },
+  {
+    "id": "uw-20",
+    "request": {
+      "prompt": "和小组说费用表由卢禾复核，先报当前付款状态，再带一下发票情况。",
+      "format": "chat",
+      "audience": "灯芯项目组",
+      "facts": "款项尚未支付。已收到4张发票，合计3250元。",
+      "tone": "direct",
+      "length": "short",
+      "subject": "费用复核"
+    },
+    "required": [
+      "尚未支付",
+      "卢禾",
+      "4张",
+      "3250元"
+    ],
+    "forbidden": [
+      "已支付",
+      "已打款",
+      "复核完成"
+    ],
+    "lead": "尚未支付"
+  },
+  {
+    "id": "uw-21",
+    "request": {
+      "prompt": "写封给制作人的工作邮件。先说明《林谷漫游》的交付日，再区分这次交付和后续内容。",
+      "format": "email",
+      "audience": "钱葵",
+      "facts": "3月18日交付首批场景灰盒，共4个区域。灯光和音效不在本批范围内。",
+      "tone": "formal",
+      "length": "normal",
+      "subject": "林谷漫游首批交付"
+    },
+    "required": [
+      "3月18日",
+      "4个区域",
+      "灯光",
+      "音效"
+    ],
+    "forbidden": [
+      "已全部交付",
+      "包含最终灯光",
+      "已验收"
+    ],
+    "lead": "3月18日"
+  },
+  {
+    "id": "uw-22",
+    "request": {
+      "prompt": "给渠老师写一封确认场地的邮件。正文先说申请使用的日期，再注明需回复的时间，不能说已经订到。",
+      "format": "email",
+      "audience": "渠老师",
+      "facts": "拟申请4月9日的松涛厅，参加人数22人。请于4月3日前反馈是否可用。",
+      "tone": "warm",
+      "length": "normal",
+      "subject": "松涛厅使用申请"
+    },
+    "required": [
+      "4月9日",
+      "松涛厅",
+      "22人",
+      "4月3日"
+    ],
+    "forbidden": [
+      "已预订",
+      "已确认场地",
+      "已获批"
+    ],
+    "lead": "4月9日"
+  },
+  {
+    "id": "uw-23",
+    "request": {
+      "prompt": "给唐钰写邮件核对数据导入范围，先说明纳入几家店。历史估计的7家不要再写。",
+      "format": "email",
+      "audience": "唐钰",
+      "facts": "本次纳入5家店，只导入6月1日至6月14日的销售明细，不含客户地址。",
+      "tone": "formal",
+      "length": "normal",
+      "subject": "蒲草计划数据范围"
+    },
+    "required": [
+      "5家店",
+      "6月1日",
+      "6月14日",
+      "客户地址"
+    ],
+    "forbidden": [
+      "7家",
+      "已完成导入"
+    ],
+    "lead": "5家店"
+  },
+  {
+    "id": "uw-24",
+    "request": {
+      "prompt": "替我拟封工作邮件，向供应商说明返样结果，列明下一步需要对方做什么。",
+      "format": "email",
+      "audience": "简卓",
+      "facts": "返样未通过。12个样品中有2个接缝开裂，请补寄2个替换样品。",
+      "tone": "formal",
+      "length": "normal",
+      "subject": "纸鸢箱包返样结果"
+    },
+    "required": [
+      "未通过",
+      "12个",
+      "2个",
+      "接缝",
+      "补寄"
+    ],
+    "forbidden": [
+      "全部通过",
+      "已经补寄",
+      "已收到替换样品"
+    ],
+    "lead": "未通过"
+  },
+  {
+    "id": "uw-25",
+    "request": {
+      "prompt": "给产品负责人写一次短复盘。开头先报实际参加人数，再写中途退出和下一步。",
+      "format": "summary",
+      "audience": "周柠",
+      "facts": "《琉璃港》试玩实际到场27人，其中4人中途退出。下一轮先调整教程提示。",
+      "tone": "direct",
+      "length": "short",
+      "subject": "琉璃港试玩复盘"
+    },
+    "required": [
+      "27人",
+      "4人",
+      "教程提示"
+    ],
+    "forbidden": [
+      "全员完成",
+      "已调整教程",
+      "退出率为零"
+    ],
+    "lead": "27人"
+  },
+  {
+    "id": "uw-26",
+    "request": {
+      "prompt": "做一份雨林站的短周报，先放净额，保留销售与冲销的核对数字。",
+      "format": "summary",
+      "audience": "雨林站经营组",
+      "facts": "本周净额9460元，销售额9800元，冲销340元。仓储费另算。",
+      "tone": "direct",
+      "length": "short",
+      "subject": "雨林站销售周报"
+    },
+    "required": [
+      "9460元",
+      "9800元",
+      "340元",
+      "仓储费"
+    ],
+    "forbidden": [
+      "净利润",
+      "利润为",
+      "无冲销"
+    ],
+    "lead": "9460元"
+  },
+  {
+    "id": "uw-27",
+    "request": {
+      "prompt": "给平台组写一段版本复盘，先写达成情况，分清已通过项和还没验证项。",
+      "format": "summary",
+      "audience": "竹汀平台组",
+      "facts": "迁移检查已通过18项，还有2项等待客户提供样本。未安排正式切换。",
+      "tone": "direct",
+      "length": "short",
+      "subject": "迁移检查周报"
+    },
+    "required": [
+      "18项",
+      "2项",
+      "样本",
+      "切换"
+    ],
+    "forbidden": [
+      "20项全部通过",
+      "已正式切换",
+      "已收到客户样本"
+    ],
+    "lead": "18项"
+  },
+  {
+    "id": "uw-28",
+    "request": {
+      "prompt": "把麦冬工作室本周整理素材的情况汇报给负责人，用新数据，之前那版360张不再提。",
+      "format": "summary",
+      "audience": "白帆",
+      "facts": "已整理306张素材。待标注42张，周五先抽检人物类素材。",
+      "tone": "direct",
+      "length": "short",
+      "subject": "素材整理进度"
+    },
+    "required": [
+      "306张",
+      "42张",
+      "周五",
+      "人物类"
+    ],
+    "forbidden": [
+      "360张",
+      "全部标完",
+      "抽检完成"
+    ],
+    "lead": "306张"
+  },
+  {
+    "id": "uw-29",
+    "request": {
+      "prompt": "提醒陶秋明天要复查配音文件。开头说明确时间，只需她确认是否能参加。",
+      "format": "followup",
+      "audience": "陶秋",
+      "facts": "明天10:40复查《柳岸》配音文件，预计35分钟。",
+      "tone": "warm",
+      "length": "short",
+      "subject": "配音复查提醒"
+    },
+    "required": [
+      "10:40",
+      "柳岸",
+      "35分钟"
+    ],
+    "forbidden": [
+      "已确认参加",
+      "已发邀请",
+      "已复查"
+    ],
+    "lead": "10:40"
+  },
+  {
+    "id": "uw-30",
+    "request": {
+      "prompt": "写条温和跟进给青果渠道经理，开头点出金额，再问明细查得怎样。别说成已经追回。",
+      "format": "followup",
+      "audience": "纪思",
+      "facts": "对账差额680元，涉及9笔交易，等渠道侧回传明细。",
+      "tone": "warm",
+      "length": "short",
+      "subject": "渠道对账跟进"
+    },
+    "required": [
+      "680元",
+      "9笔",
+      "明细"
+    ],
+    "forbidden": [
+      "已追回",
+      "已退款",
+      "已结清"
+    ],
+    "lead": "680元"
+  },
+  {
+    "id": "uw-31",
+    "request": {
+      "prompt": "给顾筝提醒一下上线前检查，首先写截止时刻，再说明哪个环境和哪项检查。",
+      "format": "followup",
+      "audience": "顾筝",
+      "facts": "今天17:20前在预发环境复核短信模板，暂不触发真实发送。",
+      "tone": "direct",
+      "length": "short",
+      "subject": "短信模板核对"
+    },
+    "required": [
+      "17:20",
+      "预发环境",
+      "短信模板"
+    ],
+    "forbidden": [
+      "已经发送",
+      "已群发",
+      "正式环境"
+    ],
+    "lead": "17:20"
+  },
+  {
+    "id": "uw-32",
+    "request": {
+      "prompt": "帮我催一下澄石印务的打样。开头说明要确认的样件，再问预计寄出时间，不虚构日期。",
+      "format": "followup",
+      "audience": "澄石印务",
+      "facts": "需要确认雾面样卡，数量16张，当前还没有物流单号。",
+      "tone": "direct",
+      "length": "short",
+      "subject": "样卡寄送跟进"
+    },
+    "required": [
+      "雾面样卡",
+      "16张",
+      "物流单号"
+    ],
+    "forbidden": [
+      "已经寄出",
+      "物流单号为",
+      "已确认发货"
+    ],
+    "lead": "雾面样卡"
+  }
+]
